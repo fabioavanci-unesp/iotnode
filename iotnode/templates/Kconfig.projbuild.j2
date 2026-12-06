@@ -1,0 +1,17 @@
+# Gerado por iotnode a partir de {{ source_name }} — não editar.
+# Credenciais e endereço do broker ficam aqui, fora do modelo e fora do prompt.
+menu "Configuracao do no {{ node.name }}"
+
+    config NODE_WIFI_SSID
+        string "SSID do Wi-Fi"
+        default "minha-rede"
+
+    config NODE_WIFI_PASSWORD
+        string "Senha do Wi-Fi"
+        default "minha-senha"
+
+    config NODE_MQTT_BROKER_URI
+        string "URI do broker MQTT"
+        default "mqtt://192.168.0.10:1883"
+
+endmenu

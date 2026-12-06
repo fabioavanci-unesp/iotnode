@@ -1,0 +1,5 @@
+Quero um nó para uma estufa. Ele mede a temperatura com um sensor analógico TMP36 no GPIO 32,
+a cada 5 segundos (temperatura em °C = leitura × 0,0806 − 50). Um sensor magnético no GPIO 27,
+com pull-up, indica a porta: 1 é porta aberta; leia a cada segundo. Quando a temperatura passar
+de 30 °C, ligue o ventilador no GPIO 26. Quando a porta estiver aberta, ligue a sirene no GPIO 25.
+Publique temperatura e porta no tópico estufa/01 a cada 10 segundos, com QoS 1.

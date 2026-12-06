@@ -1,0 +1,3 @@
+Nó de uma horta. Lê a umidade do solo por um sensor analógico no GPIO 25 a cada 30 segundos.
+Liga a bomba no GPIO 26 quando a leitura ficar abaixo de 1200. Publica a umidade no tópico
+horta/01 a cada minuto.

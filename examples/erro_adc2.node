@@ -1,0 +1,11 @@
+// Sensor analógico em pino do ADC2: pela documentação, a leitura pode falhar com o Wi-Fi ativo.
+node horta01 {
+    mqtt topic "horta/01"
+
+    sensor umidade_solo analog pin 25 every 30 s
+    actuator bomba pin 26
+
+    rule irrigar: bomba on when umidade_solo < 1200
+
+    publish umidade_solo every 60 s
+}

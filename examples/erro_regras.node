@@ -1,0 +1,14 @@
+// Dois comandos para o mesmo atuador e limiar inválido para sensor digital.
+node sala01 {
+    mqtt topic "sala/01"
+
+    sensor luz analog pin 32 every 2 s
+    sensor presenca digital pin 14 every 500 ms
+
+    actuator lampada pin 16
+
+    rule escuro: lampada on when luz < 800
+    rule gente: lampada on when presenca > 0.5
+
+    publish luz, presenca every 30 s
+}

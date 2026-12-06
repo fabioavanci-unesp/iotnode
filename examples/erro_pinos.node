@@ -1,0 +1,14 @@
+// Três erros de pinos de uma vez.
+node caixa01 {
+    mqtt topic "caixa/01"
+
+    sensor nivel digital pin 35 every 2 s pullup
+    sensor tampa digital pin 13 every 1 s pullup
+
+    actuator bomba pin 34
+    actuator led pin 13
+
+    rule encher: bomba on when nivel == 0
+
+    publish nivel, tampa every 15 s
+}

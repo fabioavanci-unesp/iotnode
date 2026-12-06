@@ -1,0 +1,4 @@
+# Texto sempre em LF, inclusive no Windows: os SHA-256 dos registros em runs/
+# foram calculados sobre os arquivos em LF.
+* text=auto eol=lf
+*.png binary

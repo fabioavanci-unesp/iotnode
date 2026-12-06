@@ -1,0 +1,60 @@
+// IoTNode DSL — um nó ESP32 com Wi-Fi que lê sensores, aplica regras de limiar
+// e publica por MQTT. A gramática também define o metamodelo (textX).
+// Credenciais de Wi-Fi e endereço do broker não fazem parte do modelo.
+
+Model:
+    node=Node
+;
+
+Node:
+    'node' name=ID '{'
+        'mqtt' 'topic' topic=STRING
+        sensors+=Sensor
+        actuators*=Actuator
+        rules*=Rule
+        publish=Publish
+    '}'
+;
+
+Sensor:
+    AnalogSensor | DigitalSensor
+;
+
+// valor = leitura_bruta * scale + offset   (padrão: scale 1, offset 0)
+AnalogSensor:
+    'sensor' name=ID 'analog' 'pin' pin=INT 'every' period=Period
+    ('scale' scale=FLOAT)? ('offset' offset=FLOAT)? ('unit' unit=STRING)?
+;
+
+// valor = 0 ou 1
+DigitalSensor:
+    'sensor' name=ID 'digital' 'pin' pin=INT 'every' period=Period (pull=Pull)?
+;
+
+Actuator:
+    'actuator' name=ID 'pin' pin=INT ('active' active=Level)?
+;
+
+// O atuador assume `state` enquanto a condição vale e o estado oposto quando não vale.
+Rule:
+    'rule' name=ID ':' actuator=[Actuator] state=State
+    'when' sensor=[Sensor] op=Op value=FLOAT
+;
+
+Publish:
+    'publish' sensors+=[Sensor][','] 'every' period=Period ('qos' qos=INT)?
+;
+
+Period:
+    value=INT unit=TimeUnit
+;
+
+Pull:     'pullup' | 'pulldown';
+Level:    'high' | 'low';
+State:    'on' | 'off';
+Op:       '>=' | '<=' | '==' | '!=' | '>' | '<';
+TimeUnit: 'ms' | 'min' | 's';
+
+Comment:
+    /\/\/.*$/
+;

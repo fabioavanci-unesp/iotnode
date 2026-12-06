@@ -1,0 +1,35 @@
+{
+  "data": "2026-12-04T10:20:53+02:00",
+  "modelo_llm": "claude-sonnet-5-5",
+  "sdk": "anthropic 2.17.0",
+  "o_que_e": "chamadas com o prompt neutro 'ping' (não é o prompt do cenário) para conferir se a API aceita temperature, top_p e top_k neste modelo. O SDK 2.x já não tem esses parâmetros em messages.create(); aqui eles vão no corpo da requisição por extra_body.",
+  "chamadas": [
+    {
+      "parametro": "temperature",
+      "valor": 0.0,
+      "resultado": "recusado",
+      "status": 400,
+      "tipo": "invalid_request_error",
+      "mensagem": "400 temperature: Extra inputs are not permitted (request_id: req_011ChgMr8W7ELMhoXqgW6WMf, path: /v1/messages, type: invalid_request_error)",
+      "request_id": "req_011ChgMr8W7ELMhoXqgW6WMf"
+    },
+    {
+      "parametro": "top_p",
+      "valor": 0.5,
+      "resultado": "recusado",
+      "status": 400,
+      "tipo": "invalid_request_error",
+      "mensagem": "400 top_p: Extra inputs are not permitted (request_id: req_011ChgMrAAZkd61nMKP8yXiw, path: /v1/messages, type: invalid_request_error)",
+      "request_id": "req_011ChgMrAAZkd61nMKP8yXiw"
+    },
+    {
+      "parametro": "top_k",
+      "valor": 5,
+      "resultado": "recusado",
+      "status": 400,
+      "tipo": "invalid_request_error",
+      "mensagem": "400 top_k: Extra inputs are not permitted (request_id: req_011ChgMrBDZb5S78BWyyKNx3, path: /v1/messages, type: invalid_request_error)",
+      "request_id": "req_011ChgMrBDZb5S78BWyyKNx3"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+Comparação do código gerado a partir dos modelos do cenário
+Data: 2026-12-04T11:20:23+0200
+
+1. Duas gerações do modelo adotado (examples/estufa.node = execucao-1.node), em pastas diferentes
+   comando: python -m iotnode gen examples/estufa.node -o <pasta>
+   geração a (SHA-256):
+     99858cb67bc608fbf99623a5cf3b560ecaf877f5e1d1defaa1608b14ee39e1b2 *CMakeLists.txt
+     98dbf65b5b3f0887aa0399ae9bc64352fe6e44b55791318d0de4467d4d5232a8 *main/CMakeLists.txt
+     7ed4943ad80c511f04da83970bbf48e9674b6b8fd5cbdacc7941018675f112f0 *main/Kconfig.projbuild
+     6ae752ff3ac531b5a237aa39d0cd811d99b6181aa9de2025f1f20dd230b12d84 *main/main.c
+   geração b (SHA-256):
+     99858cb67bc608fbf99623a5cf3b560ecaf877f5e1d1defaa1608b14ee39e1b2 *CMakeLists.txt
+     98dbf65b5b3f0887aa0399ae9bc64352fe6e44b55791318d0de4467d4d5232a8 *main/CMakeLists.txt
+     7ed4943ad80c511f04da83970bbf48e9674b6b8fd5cbdacc7941018675f112f0 *main/Kconfig.projbuild
+     6ae752ff3ac531b5a237aa39d0cd811d99b6181aa9de2025f1f20dd230b12d84 *main/main.c
+   out/estufa01 (SHA-256):
+     99858cb67bc608fbf99623a5cf3b560ecaf877f5e1d1defaa1608b14ee39e1b2 *CMakeLists.txt
+     98dbf65b5b3f0887aa0399ae9bc64352fe6e44b55791318d0de4467d4d5232a8 *main/CMakeLists.txt
+     7ed4943ad80c511f04da83970bbf48e9674b6b8fd5cbdacc7941018675f112f0 *main/Kconfig.projbuild
+     6ae752ff3ac531b5a237aa39d0cd811d99b6181aa9de2025f1f20dd230b12d84 *main/main.c
+   resultado: as duas gerações e out/estufa01 são idênticas byte a byte
+
+2. Projetos gerados dos outros dois textos produzidos pela LLM, comparados com o adotado
+   (cada texto foi copiado para um arquivo estufa.node, para o nome de origem ser o mesmo)
+
+   execucao-2.node:
+     idêntico: CMakeLists.txt
+     idêntico: main/CMakeLists.txt
+     idêntico: main/Kconfig.projbuild
+     diff de main/main.c (adotado < > execucao-2):
+       3c3
+       <  * modelo sha256:ffafb4f3cc7de1f9
+       ---
+       >  * modelo sha256:48e4dd73f16693c9
+       105c105
+       <             /* regra ventilar: ventilador on quando temperatura > 30.0 */
+       ---
+       >             /* regra resfriar: ventilador on quando temperatura > 30.0 */
+       109c109
+       <             /* regra alarmar: sirene on quando porta == 1.0 */
+       ---
+       >             /* regra alarme: sirene on quando porta == 1.0 */
+
+   execucao-5.node:
+     idêntico: CMakeLists.txt
+     idêntico: main/CMakeLists.txt
+     idêntico: main/Kconfig.projbuild
+     diff de main/main.c (adotado < > execucao-5):
+       3c3
+       <  * modelo sha256:ffafb4f3cc7de1f9
+       ---
+       >  * modelo sha256:9c4556d9a29e016d
+       109c109
+       <             /* regra alarmar: sirene on quando porta == 1.0 */
+       ---
+       >             /* regra alarme: sirene on quando porta == 1.0 */
+
+Conclusão: os três textos distintos geram o mesmo código. Só mudam, em main.c, a linha do
+cabeçalho com o hash do modelo e os comentários que trazem o nome da regra.

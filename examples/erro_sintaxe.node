@@ -1,0 +1,5 @@
+node estufa01 {
+    mqtt topic "estufa/01"
+    sensor temperatura analog pin 32 each 5 s
+    publish temperatura every 10 s
+}

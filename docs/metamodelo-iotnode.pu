@@ -1,0 +1,87 @@
+@startuml
+set namespaceSeparator .
+
+
+
+class iotnode.Model  {
+}
+
+
+class iotnode.Node  {
+  name : ID
+  topic : STRING
+}
+
+
+class iotnode.Sensor <<abstract>> {
+}
+
+
+class iotnode.AnalogSensor  {
+  name : ID
+  pin : INT
+  scale : FLOAT
+  offset : FLOAT
+  unit : STRING
+}
+
+
+class iotnode.DigitalSensor  {
+  name : ID
+  pin : INT
+  pull : Pull
+}
+
+
+class iotnode.Actuator  {
+  name : ID
+  pin : INT
+  active : Level
+}
+
+
+class iotnode.Rule  {
+  name : ID
+  state : State
+  op : Op
+  value : FLOAT
+}
+
+
+class iotnode.Publish  {
+  qos : INT
+}
+
+
+class iotnode.Period  {
+  value : INT
+  unit : TimeUnit
+}
+
+
+iotnode.Model *-->  iotnode.Node: node
+iotnode.Node *--> "1..*" iotnode.Sensor: sensors
+iotnode.Node *--> "0..*" iotnode.Actuator: actuators
+iotnode.Node *--> "0..*" iotnode.Rule: rules
+iotnode.Node *-->  iotnode.Publish: publish
+iotnode.Sensor <|-- iotnode.AnalogSensor
+iotnode.Sensor <|-- iotnode.DigitalSensor
+iotnode.AnalogSensor *-->  iotnode.Period: period
+iotnode.DigitalSensor *-->  iotnode.Period: period
+iotnode.Rule -->  iotnode.Actuator: actuator
+iotnode.Rule -->  iotnode.Sensor: sensor
+iotnode.Publish --> "1..*" iotnode.Sensor: sensors
+iotnode.Publish *-->  iotnode.Period: period
+
+legend
+  Match rules:
+  |= Name  |= Rule details |
+  | TimeUnit | ms\|min\|s |
+  | State | on\|off |
+  | Level | high\|low |
+  | Pull | pullup\|pulldown |
+  | Comment | \\/\\/.*$ |
+  | Op | \>=\|\<=\|==\|!=\|\>\|\< |
+end legend
+
+@enduml

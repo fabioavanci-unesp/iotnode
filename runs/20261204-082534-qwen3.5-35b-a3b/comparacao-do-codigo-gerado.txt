@@ -1,0 +1,148 @@
+Comparação do código gerado a partir dos modelos desta rodada
+Data: 2026-12-04T08:32:32-03:00
+LLM: qwen3.5:35b-a3b
+
+Referência: examples/estufa.node (modelo adotado no artigo)
+Cada modelo aceito foi renderizado com o nome de origem estufa.node, como faz
+`python -m iotnode gen` sobre uma cópia chamada estufa.node.
+
+Arquivos gerados da referência (SHA-256):
+  99858cb67bc608fbf99623a5cf3b560ecaf877f5e1d1defaa1608b14ee39e1b2 *CMakeLists.txt
+  98dbf65b5b3f0887aa0399ae9bc64352fe6e44b55791318d0de4467d4d5232a8 *main/CMakeLists.txt
+  7ed4943ad80c511f04da83970bbf48e9674b6b8fd5cbdacc7941018675f112f0 *main/Kconfig.projbuild
+  6ae752ff3ac531b5a237aa39d0cd811d99b6181aa9de2025f1f20dd230b12d84 *main/main.c
+
+Texto 7d52e5ec782cbea9 (execuções: 1)
+  arquivos gerados (SHA-256):
+    fb25099f13113f28d138bb279cdbb507fc0b4e893ce10fd798c5d3fc4add3b34 *CMakeLists.txt
+    98dbf65b5b3f0887aa0399ae9bc64352fe6e44b55791318d0de4467d4d5232a8 *main/CMakeLists.txt
+    4dd12e5a967cecad3dd822c759aa72b926840ee7dbbe524a44eba4d616e894a3 *main/Kconfig.projbuild
+    e833c296c74c2fda3b03783ea0f3a0a09fcd274ea4d77e51891c9efcabeb1906 *main/main.c
+  duas gerações do mesmo texto: idênticas
+  idêntico à referência: main/CMakeLists.txt
+  diff de CMakeLists.txt (- referência, + esta execução):
+    --- artigo/CMakeLists.txt
+    +++ execucao/CMakeLists.txt
+    @@ -4 +4 @@
+    -project(estufa_01)
+    +project(estufa)
+  diff de main/Kconfig.projbuild (- referência, + esta execução):
+    --- artigo/main/Kconfig.projbuild
+    +++ execucao/main/Kconfig.projbuild
+    @@ -3 +3 @@
+    -menu "Configuracao do no estufa_01"
+    +menu "Configuracao do no estufa"
+  diff de main/main.c (- referência, + esta execução):
+    --- artigo/main/main.c
+    +++ execucao/main/main.c
+    @@ -2,2 +2,2 @@
+    - * estufa_01 — firmware gerado por iotnode a partir de estufa.node
+    - * modelo sha256:ffafb4f3cc7de1f9
+    + * estufa — firmware gerado por iotnode a partir de estufa.node
+    + * modelo sha256:975661083d74d57b
+    @@ -25 +25 @@
+    -static const char *TAG = "estufa_01";
+    +static const char *TAG = "estufa";
+    @@ -105 +105 @@
+    -            /* regra ventilar: ventilador on quando temperatura > 30.0 */
+    +            /* regra ligar_ventilador: ventilador on quando temperatura > 30.0 */
+    @@ -109 +109 @@
+    -            /* regra alarmar: sirene on quando porta == 1.0 */
+    +            /* regra tocar_sirene: sirene on quando porta == 1.0 */
+  resultado frente à referência: difere fora dos comentários
+
+Texto e64f15ce7ae30eb2 (execuções: 2)
+  arquivos gerados (SHA-256):
+    99858cb67bc608fbf99623a5cf3b560ecaf877f5e1d1defaa1608b14ee39e1b2 *CMakeLists.txt
+    98dbf65b5b3f0887aa0399ae9bc64352fe6e44b55791318d0de4467d4d5232a8 *main/CMakeLists.txt
+    7ed4943ad80c511f04da83970bbf48e9674b6b8fd5cbdacc7941018675f112f0 *main/Kconfig.projbuild
+    c176b490c027bd5c513be0cda2c5125c5ed5f9a7e66af3d7276dc28807a1508f *main/main.c
+  duas gerações do mesmo texto: idênticas
+  idêntico à referência: CMakeLists.txt
+  idêntico à referência: main/CMakeLists.txt
+  idêntico à referência: main/Kconfig.projbuild
+  diff de main/main.c (- referência, + esta execução):
+    --- artigo/main/main.c
+    +++ execucao/main/main.c
+    @@ -3 +3 @@
+    - * modelo sha256:ffafb4f3cc7de1f9
+    + * modelo sha256:dbb49562cf6c46b6
+    @@ -105 +105 @@
+    -            /* regra ventilar: ventilador on quando temperatura > 30.0 */
+    +            /* regra ligar_ventilador: ventilador on quando temperatura > 30.0 */
+    @@ -109 +109 @@
+    -            /* regra alarmar: sirene on quando porta == 1.0 */
+    +            /* regra ativar_sirene: sirene on quando porta == 1.0 */
+  resultado frente à referência: igual, salvo comentários
+
+Texto 13855fa0be905694 (execuções: 3)
+  arquivos gerados (SHA-256):
+    99858cb67bc608fbf99623a5cf3b560ecaf877f5e1d1defaa1608b14ee39e1b2 *CMakeLists.txt
+    98dbf65b5b3f0887aa0399ae9bc64352fe6e44b55791318d0de4467d4d5232a8 *main/CMakeLists.txt
+    7ed4943ad80c511f04da83970bbf48e9674b6b8fd5cbdacc7941018675f112f0 *main/Kconfig.projbuild
+    1fd552662e5f25b4d8534f994b0af91ac22c290168ace9d706b2658edeb76918 *main/main.c
+  duas gerações do mesmo texto: idênticas
+  idêntico à referência: CMakeLists.txt
+  idêntico à referência: main/CMakeLists.txt
+  idêntico à referência: main/Kconfig.projbuild
+  diff de main/main.c (- referência, + esta execução):
+    --- artigo/main/main.c
+    +++ execucao/main/main.c
+    @@ -3 +3 @@
+    - * modelo sha256:ffafb4f3cc7de1f9
+    + * modelo sha256:a29df0c52e2aa2e4
+    @@ -105 +105 @@
+    -            /* regra ventilar: ventilador on quando temperatura > 30.0 */
+    +            /* regra ligar_ventilador: ventilador on quando temperatura > 30.0 */
+    @@ -109 +109 @@
+    -            /* regra alarmar: sirene on quando porta == 1.0 */
+    +            /* regra tocar_sirene: sirene on quando porta == 1.0 */
+  resultado frente à referência: igual, salvo comentários
+
+Texto c94194dc6d601afa (execuções: 4)
+  arquivos gerados (SHA-256):
+    99858cb67bc608fbf99623a5cf3b560ecaf877f5e1d1defaa1608b14ee39e1b2 *CMakeLists.txt
+    98dbf65b5b3f0887aa0399ae9bc64352fe6e44b55791318d0de4467d4d5232a8 *main/CMakeLists.txt
+    7ed4943ad80c511f04da83970bbf48e9674b6b8fd5cbdacc7941018675f112f0 *main/Kconfig.projbuild
+    9e8fde0494980cf7b3d5903f4bed7cb429861c51264fb0eb27bcb28cde3214fd *main/main.c
+  duas gerações do mesmo texto: idênticas
+  idêntico à referência: CMakeLists.txt
+  idêntico à referência: main/CMakeLists.txt
+  idêntico à referência: main/Kconfig.projbuild
+  diff de main/main.c (- referência, + esta execução):
+    --- artigo/main/main.c
+    +++ execucao/main/main.c
+    @@ -3 +3 @@
+    - * modelo sha256:ffafb4f3cc7de1f9
+    + * modelo sha256:831e9de3bb88ae83
+    @@ -105 +105 @@
+    -            /* regra ventilar: ventilador on quando temperatura > 30.0 */
+    +            /* regra liga_ventilador: ventilador on quando temperatura > 30.0 */
+    @@ -109 +109 @@
+    -            /* regra alarmar: sirene on quando porta == 1.0 */
+    +            /* regra toca_sirene: sirene on quando porta == 1.0 */
+  resultado frente à referência: igual, salvo comentários
+
+Texto 73343109e85c1167 (execuções: 5)
+  arquivos gerados (SHA-256):
+    99858cb67bc608fbf99623a5cf3b560ecaf877f5e1d1defaa1608b14ee39e1b2 *CMakeLists.txt
+    98dbf65b5b3f0887aa0399ae9bc64352fe6e44b55791318d0de4467d4d5232a8 *main/CMakeLists.txt
+    7ed4943ad80c511f04da83970bbf48e9674b6b8fd5cbdacc7941018675f112f0 *main/Kconfig.projbuild
+    aff06882d00821251cf65c082b2e3ab4a67ce59725e60c6249be61f5098479de *main/main.c
+  duas gerações do mesmo texto: idênticas
+  idêntico à referência: CMakeLists.txt
+  idêntico à referência: main/CMakeLists.txt
+  idêntico à referência: main/Kconfig.projbuild
+  diff de main/main.c (- referência, + esta execução):
+    --- artigo/main/main.c
+    +++ execucao/main/main.c
+    @@ -3 +3 @@
+    - * modelo sha256:ffafb4f3cc7de1f9
+    + * modelo sha256:0baea4ca84a6a004
+    @@ -105 +105 @@
+    -            /* regra ventilar: ventilador on quando temperatura > 30.0 */
+    +            /* regra ligar_ventilador: ventilador on quando temperatura > 30.0 */
+    @@ -109 +109 @@
+    -            /* regra alarmar: sirene on quando porta == 1.0 */
+    +            /* regra ligar_sirene: sirene on quando porta == 1.0 */
+  resultado frente à referência: igual, salvo comentários

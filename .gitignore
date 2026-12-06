@@ -1,1 +1,16 @@
+# IDE
 /.idea
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# ESP-IDF: saídas de build, caso alguém compile dentro de out/
+build/
+sdkconfig
+sdkconfig.old
+managed_components/
+dependencies.lock

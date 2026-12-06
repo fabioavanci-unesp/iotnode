@@ -1,0 +1,19 @@
+Requisito:
+Nó de um reservatório. Lê o nível por um sensor analógico no GPIO 35 a cada 2 segundos
+(valor = leitura × 0,0244). Uma boia no GPIO 14, com pull-up, indica transbordo e é lida
+a cada 500 ms. Liga a bomba no GPIO 18 quando o nível fica abaixo de 20. Publica nível e
+boia no tópico reservatorio/norte a cada 30 segundos, com QoS 0.
+
+Modelo:
+node reservatorio_norte {
+    mqtt topic "reservatorio/norte"
+
+    sensor nivel analog pin 35 every 2 s scale 0.0244 unit "%"
+    sensor boia digital pin 14 every 500 ms pullup
+
+    actuator bomba pin 18
+
+    rule encher: bomba on when nivel < 20.0
+
+    publish nivel, boia every 30 s qos 0
+}
