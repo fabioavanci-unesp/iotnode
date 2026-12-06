@@ -1,0 +1,14 @@
+node estufa_01 {
+    mqtt topic "estufa/01"
+
+    sensor temp analog pin 32 every 5 s scale 0.0806 offset -50 unit "°C"
+    sensor porta digital pin 27 every 1 s pullup
+
+    actuator vent pin 26
+    actuator sirene pin 25
+
+    rule liga_vent: vent on when temp > 30.0
+    rule toca_sirene: sirene on when porta == 1
+
+    publish temp, porta every 10 s qos 1
+}

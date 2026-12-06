@@ -1,0 +1,292 @@
+{
+  "data": "2026-12-06T06:26:24-03:00",
+  "requisito": "examples/requisito_estufa_3.txt",
+  "modelo_llm": "claude-sonnet-5-5",
+  "forma_de_chamada": "API Messages da Anthropic (POST /v1/messages) pelo SDK Python `anthropic`; uma mensagem de usuário com o prompt inteiro; sem prompt de sistema, sem ferramentas e sem histórico",
+  "parametros": {
+    "model": "claude-sonnet-5-5",
+    "max_tokens": 16000,
+    "nao_enviados": "system, temperature, top_p, top_k, thinking, effort, fallbacks"
+  },
+  "max_tentativas": 3,
+  "prompt_caracteres": 3322,
+  "ambiente": {
+    "python": "3.12.10",
+    "sistema": "Windows-11-10.0.26200-SP0",
+    "anthropic": "2.17.0",
+    "textX": "4.4.0",
+    "Jinja2": "3.1.6"
+  },
+  "execucoes": [
+    {
+      "execucao": 1,
+      "resultado": "aceito",
+      "motivo": null,
+      "n_tentativas": 1,
+      "tokens_entrada": 1698,
+      "tokens_saida": 181,
+      "duracao_s": 2.0,
+      "modelos_servidos": [
+        "claude-sonnet-5-5"
+      ],
+      "stop_reasons": [
+        "end_turn"
+      ],
+      "sha256": "5cf163fce61543a0",
+      "assinatura": {
+        "node": "estufa_01",
+        "topic": "estufa/01",
+        "sensors": {
+          "temperatura": {
+            "pin": 32,
+            "period_ms": 5000,
+            "tipo": "analog",
+            "scale": 0.0806,
+            "offset": -50.0,
+            "unit": "°C"
+          },
+          "porta": {
+            "pin": 27,
+            "period_ms": 1000,
+            "tipo": "digital",
+            "pull": "pullup"
+          }
+        },
+        "actuators": {
+          "ventilador": {
+            "pin": 26,
+            "active": "high"
+          },
+          "sirene": {
+            "pin": 25,
+            "active": "high"
+          }
+        },
+        "rules": {
+          "ventilar": {
+            "actuator": "ventilador",
+            "state": "on",
+            "sensor": "temperatura",
+            "op": ">",
+            "value": 30.0
+          },
+          "alarmar": {
+            "actuator": "sirene",
+            "state": "on",
+            "sensor": "porta",
+            "op": "==",
+            "value": 1.0
+          }
+        },
+        "publish": {
+          "sensors": [
+            "temperatura",
+            "porta"
+          ],
+          "period_ms": 10000,
+          "qos": 1
+        }
+      },
+      "tamanhos": {
+        "modelo_linhas": 10,
+        "modelo_caracteres": 386,
+        "projeto_arquivos": 4,
+        "projeto_linhas": 292,
+        "projeto_caracteres": 10118
+      }
+    },
+    {
+      "execucao": 2,
+      "resultado": "aceito",
+      "motivo": null,
+      "n_tentativas": 1,
+      "tokens_entrada": 1698,
+      "tokens_saida": 180,
+      "duracao_s": 2.09,
+      "modelos_servidos": [
+        "claude-sonnet-5-5"
+      ],
+      "stop_reasons": [
+        "end_turn"
+      ],
+      "sha256": "4ea2154c3b175cc8",
+      "assinatura": {
+        "node": "estufa_01",
+        "topic": "estufa/01",
+        "sensors": {
+          "temperatura": {
+            "pin": 32,
+            "period_ms": 5000,
+            "tipo": "analog",
+            "scale": 0.0806,
+            "offset": -50.0,
+            "unit": "°C"
+          },
+          "porta": {
+            "pin": 27,
+            "period_ms": 1000,
+            "tipo": "digital",
+            "pull": "pullup"
+          }
+        },
+        "actuators": {
+          "ventilador": {
+            "pin": 26,
+            "active": "high"
+          },
+          "sirene": {
+            "pin": 25,
+            "active": "high"
+          }
+        },
+        "rules": {
+          "ventilar": {
+            "actuator": "ventilador",
+            "state": "on",
+            "sensor": "temperatura",
+            "op": ">",
+            "value": 30.0
+          },
+          "alarme": {
+            "actuator": "sirene",
+            "state": "on",
+            "sensor": "porta",
+            "op": "==",
+            "value": 1.0
+          }
+        },
+        "publish": {
+          "sensors": [
+            "temperatura",
+            "porta"
+          ],
+          "period_ms": 10000,
+          "qos": 1
+        }
+      },
+      "tamanhos": {
+        "modelo_linhas": 10,
+        "modelo_caracteres": 385,
+        "projeto_arquivos": 4,
+        "projeto_linhas": 292,
+        "projeto_caracteres": 10117
+      }
+    },
+    {
+      "execucao": 3,
+      "resultado": "aceito",
+      "motivo": null,
+      "n_tentativas": 1,
+      "tokens_entrada": 1698,
+      "tokens_saida": 180,
+      "duracao_s": 2.22,
+      "modelos_servidos": [
+        "claude-sonnet-5-5"
+      ],
+      "stop_reasons": [
+        "end_turn"
+      ],
+      "sha256": "4ea2154c3b175cc8",
+      "assinatura": {
+        "node": "estufa_01",
+        "topic": "estufa/01",
+        "sensors": {
+          "temperatura": {
+            "pin": 32,
+            "period_ms": 5000,
+            "tipo": "analog",
+            "scale": 0.0806,
+            "offset": -50.0,
+            "unit": "°C"
+          },
+          "porta": {
+            "pin": 27,
+            "period_ms": 1000,
+            "tipo": "digital",
+            "pull": "pullup"
+          }
+        },
+        "actuators": {
+          "ventilador": {
+            "pin": 26,
+            "active": "high"
+          },
+          "sirene": {
+            "pin": 25,
+            "active": "high"
+          }
+        },
+        "rules": {
+          "ventilar": {
+            "actuator": "ventilador",
+            "state": "on",
+            "sensor": "temperatura",
+            "op": ">",
+            "value": 30.0
+          },
+          "alarme": {
+            "actuator": "sirene",
+            "state": "on",
+            "sensor": "porta",
+            "op": "==",
+            "value": 1.0
+          }
+        },
+        "publish": {
+          "sensors": [
+            "temperatura",
+            "porta"
+          ],
+          "period_ms": 10000,
+          "qos": 1
+        }
+      },
+      "tamanhos": {
+        "modelo_linhas": 10,
+        "modelo_caracteres": 385,
+        "projeto_arquivos": 4,
+        "projeto_linhas": 292,
+        "projeto_caracteres": 10117
+      }
+    }
+  ],
+  "aceitas": 3,
+  "aceitas_na_primeira_tentativa": 3,
+  "textos_distintos": 2,
+  "assinaturas_distintas": 2,
+  "adotado": {
+    "execucao": 1,
+    "regra": "primeira execução aceita, na ordem"
+  },
+  "comparacao_com_o_adotado": [
+    {
+      "execucao": 2,
+      "texto_identico": false,
+      "diferencas": [
+        "rules.alarmar: só no primeiro",
+        "rules.alarme: só no segundo"
+      ]
+    },
+    {
+      "execucao": 3,
+      "texto_identico": false,
+      "diferencas": [
+        "rules.alarmar: só no primeiro",
+        "rules.alarme: só no segundo"
+      ]
+    }
+  ],
+  "comparacao_com_o_modelo_anterior": {
+    "arquivo": "examples/estufa.node",
+    "mesmas_linhas": false,
+    "diferencas": [],
+    "tamanhos_do_anterior": {
+      "modelo_linhas": 10,
+      "modelo_caracteres": 384,
+      "projeto_arquivos": 4,
+      "projeto_linhas": 292,
+      "projeto_caracteres": 10118
+    },
+    "diff": "--- anterior\n+++ adotado\n@@ -5,6 +5,6 @@\n actuator ventilador pin 26\n actuator sirene pin 25\n rule ventilar: ventilador on when temperatura > 30.0\n-rule alarmar: sirene on when porta == 1\n+rule alarmar: sirene on when porta == 1.0\n publish temperatura, porta every 10 s qos 1\n }\n"
+  }
+}

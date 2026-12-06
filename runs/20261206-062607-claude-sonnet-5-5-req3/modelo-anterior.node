@@ -1,0 +1,14 @@
+node estufa_01 {
+    mqtt topic "estufa/01"
+
+    sensor temperatura analog pin 32 every 5 s scale 0.0806 offset -50.0 unit "°C"
+    sensor porta digital pin 27 every 1 s pullup
+
+    actuator ventilador pin 26
+    actuator sirene pin 25
+
+    rule ventilar: ventilador on when temperatura > 30.0
+    rule alarmar: sirene on when porta == 1
+
+    publish temperatura, porta every 10 s qos 1
+}

@@ -1,0 +1,109 @@
+{
+  "versao_do_ollama": "0.40.16",
+  "etiqueta": {
+    "name": "qwen3.5:35b-a3b",
+    "model": "qwen3.5:35b-a3b",
+    "modified_at": "2026-11-04T11:29:06.447552-03:00",
+    "size": 22069592181,
+    "digest": "72aac7c28be8ff9b81c2a270eb489c88e6d822a76ec0cb7bf34d965768848567",
+    "details": {
+      "parent_model": "qwen35-validation-20261004:35b-a3b-q4",
+      "format": "gguf",
+      "family": "qwen35moe",
+      "families": [
+        "qwen35moe"
+      ],
+      "parameter_size": "34.7B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 262144,
+      "embedding_length": 2048,
+      "runner": "llamacpp"
+    },
+    "capabilities": [
+      "completion",
+      "vision",
+      "tools",
+      "thinking"
+    ]
+  },
+  "detalhes": {
+    "parent_model": "qwen35-validation-20261004:35b-a3b-q4",
+    "format": "gguf",
+    "family": "qwen35moe",
+    "families": [
+      "qwen35moe"
+    ],
+    "parameter_size": "34.7B",
+    "quantization_level": "Q4_K_M",
+    "runner": "llamacpp"
+  },
+  "parametros_padrao": "presence_penalty               1.5\ntemperature                    1\ntop_k                          20\ntop_p                          0.95",
+  "capacidades": [
+    "completion",
+    "vision",
+    "tools",
+    "thinking"
+  ],
+  "model_info": {
+    "general.architecture": "qwen35moe",
+    "general.base_model.0.name": "Qwen3.5 35B A3B Base",
+    "general.base_model.0.organization": "Qwen",
+    "general.base_model.0.repo_url": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B-Base",
+    "general.base_model.count": 1,
+    "general.file_type": 15,
+    "general.license": "apache-2.0",
+    "general.license.link": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B/blob/main/LICENSE",
+    "general.parameter_count": 34660610688,
+    "general.quantization_version": 2,
+    "general.sampling.temp": 1,
+    "general.sampling.top_k": 20,
+    "general.sampling.top_p": 0.95,
+    "general.size_label": "256x2.6B",
+    "general.type": "model",
+    "qwen35moe.attention.head_count": 16,
+    "qwen35moe.attention.head_count_kv": 2,
+    "qwen35moe.attention.key_length": 256,
+    "qwen35moe.attention.layer_norm_rms_epsilon": 1e-06,
+    "qwen35moe.attention.value_length": 256,
+    "qwen35moe.block_count": 40,
+    "qwen35moe.context_length": 262144,
+    "qwen35moe.embedding_length": 2048,
+    "qwen35moe.expert_count": 256,
+    "qwen35moe.expert_feed_forward_length": 512,
+    "qwen35moe.expert_shared_feed_forward_length": 512,
+    "qwen35moe.expert_used_count": 8,
+    "qwen35moe.full_attention_interval": 4,
+    "qwen35moe.rope.dimension_count": 64,
+    "qwen35moe.rope.freq_base": 10000000,
+    "qwen35moe.ssm.conv_kernel": 4,
+    "qwen35moe.ssm.group_count": 16,
+    "qwen35moe.ssm.inner_size": 4096,
+    "qwen35moe.ssm.state_size": 128,
+    "qwen35moe.ssm.time_step_rank": 32,
+    "tokenizer.ggml.add_bos_token": false,
+    "tokenizer.ggml.eos_token_id": 248046,
+    "tokenizer.ggml.model": "gpt2",
+    "tokenizer.ggml.padding_token_id": 248044,
+    "tokenizer.ggml.pre": "qwen35"
+  },
+  "carregado": {
+    "name": "qwen3.5:35b-a3b",
+    "model": "qwen3.5:35b-a3b",
+    "size": 22266039496,
+    "digest": "72aac7c28be8ff9b81c2a270eb489c88e6d822a76ec0cb7bf34d965768848567",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen35moe",
+      "families": [
+        "qwen35moe"
+      ],
+      "parameter_size": "34.7B",
+      "quantization_level": "Q4_K_M"
+    },
+    "expires_at": "2026-12-06T06:42:54.1993992-03:00",
+    "size_vram": 14040579438,
+    "context_length": 20480,
+    "runner": "llamacpp"
+  }
+}

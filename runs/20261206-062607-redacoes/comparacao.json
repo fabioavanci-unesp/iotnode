@@ -1,0 +1,394 @@
+[
+  {
+    "pasta": "20261206-062607-claude-sonnet-5-5-req1",
+    "requisito": "examples/requisito_estufa.txt",
+    "modelo_llm": "claude-sonnet-5-5",
+    "prompt_caracteres": 3431,
+    "execucoes": [
+      {
+        "execucao": 1,
+        "resultado": "aceito",
+        "motivo": null,
+        "n_tentativas": 1,
+        "tokens_entrada": 1726,
+        "tokens_saida": 178,
+        "duracao_s": 1.94,
+        "modelo": "node estufa_01 {\n    mqtt topic \"estufa/01\"\n\n    sensor temperatura analog pin 32 every 5 s scale 0.0806 offset -50.0 unit \"°C\"\n    sensor porta digital pin 27 every 1 s pullup\n\n    actuator ventilador pin 26\n    actuator sirene pin 25\n\n    rule ventilar: ventilador on when temperatura > 30.0\n    rule alarme: sirene on when porta == 1\n\n    publish temperatura, porta every 10 s qos 1\n}",
+        "sha256": "19a661eb548c87b4",
+        "diferencas_frente_ao_artigo": [
+          "rules.alarmar: só no primeiro",
+          "rules.alarme: só no segundo"
+        ],
+        "diferencas_sem_nomes_de_regra": [],
+        "codigo_frente_ao_artigo": "igual, salvo comentários"
+      },
+      {
+        "execucao": 2,
+        "resultado": "aceito",
+        "motivo": null,
+        "n_tentativas": 1,
+        "tokens_entrada": 1726,
+        "tokens_saida": 178,
+        "duracao_s": 2.3,
+        "modelo": "node estufa_01 {\n    mqtt topic \"estufa/01\"\n\n    sensor temperatura analog pin 32 every 5 s scale 0.0806 offset -50.0 unit \"°C\"\n    sensor porta digital pin 27 every 1 s pullup\n\n    actuator ventilador pin 26\n    actuator sirene pin 25\n\n    rule ventilar: ventilador on when temperatura > 30.0\n    rule alarme: sirene on when porta == 1\n\n    publish temperatura, porta every 10 s qos 1\n}",
+        "sha256": "19a661eb548c87b4",
+        "diferencas_frente_ao_artigo": [
+          "rules.alarmar: só no primeiro",
+          "rules.alarme: só no segundo"
+        ],
+        "diferencas_sem_nomes_de_regra": [],
+        "codigo_frente_ao_artigo": "igual, salvo comentários"
+      },
+      {
+        "execucao": 3,
+        "resultado": "aceito",
+        "motivo": null,
+        "n_tentativas": 1,
+        "tokens_entrada": 1726,
+        "tokens_saida": 178,
+        "duracao_s": 2.03,
+        "modelo": "node estufa_01 {\n    mqtt topic \"estufa/01\"\n\n    sensor temperatura analog pin 32 every 5 s scale 0.0806 offset -50.0 unit \"°C\"\n    sensor porta digital pin 27 every 1 s pullup\n\n    actuator ventilador pin 26\n    actuator sirene pin 25\n\n    rule ventilar: ventilador on when temperatura > 30.0\n    rule alarme: sirene on when porta == 1\n\n    publish temperatura, porta every 10 s qos 1\n}",
+        "sha256": "19a661eb548c87b4",
+        "diferencas_frente_ao_artigo": [
+          "rules.alarmar: só no primeiro",
+          "rules.alarme: só no segundo"
+        ],
+        "diferencas_sem_nomes_de_regra": [],
+        "codigo_frente_ao_artigo": "igual, salvo comentários"
+      }
+    ]
+  },
+  {
+    "pasta": "20261206-062607-claude-sonnet-5-5-req2",
+    "requisito": "examples/requisito_estufa_2.txt",
+    "modelo_llm": "claude-sonnet-5-5",
+    "prompt_caracteres": 3333,
+    "execucoes": [
+      {
+        "execucao": 1,
+        "resultado": "aceito",
+        "motivo": null,
+        "n_tentativas": 1,
+        "tokens_entrada": 1695,
+        "tokens_saida": 180,
+        "duracao_s": 2.11,
+        "modelo": "node estufa_01 {\n    mqtt topic \"estufa/01\"\n\n    sensor temperatura analog pin 32 every 5 s scale 0.0806 offset -50.0 unit \"°C\"\n    sensor porta digital pin 27 every 1 s pullup\n\n    actuator ventilador pin 26\n    actuator sirene pin 25\n\n    rule ventilar: ventilador on when temperatura > 30.0\n    rule alarme: sirene on when porta == 1.0\n\n    publish temperatura, porta every 10 s qos 1\n}",
+        "sha256": "4ea2154c3b175cc8",
+        "diferencas_frente_ao_artigo": [
+          "rules.alarmar: só no primeiro",
+          "rules.alarme: só no segundo"
+        ],
+        "diferencas_sem_nomes_de_regra": [],
+        "codigo_frente_ao_artigo": "igual, salvo comentários"
+      },
+      {
+        "execucao": 2,
+        "resultado": "aceito",
+        "motivo": null,
+        "n_tentativas": 1,
+        "tokens_entrada": 1695,
+        "tokens_saida": 180,
+        "duracao_s": 1.91,
+        "modelo": "node estufa_01 {\n    mqtt topic \"estufa/01\"\n\n    sensor temperatura analog pin 32 every 5 s scale 0.0806 offset -50.0 unit \"°C\"\n    sensor porta digital pin 27 every 1 s pullup\n\n    actuator ventilador pin 26\n    actuator sirene pin 25\n\n    rule ventilar: ventilador on when temperatura > 30.0\n    rule alarme: sirene on when porta == 1.0\n\n    publish temperatura, porta every 10 s qos 1\n}",
+        "sha256": "4ea2154c3b175cc8",
+        "diferencas_frente_ao_artigo": [
+          "rules.alarmar: só no primeiro",
+          "rules.alarme: só no segundo"
+        ],
+        "diferencas_sem_nomes_de_regra": [],
+        "codigo_frente_ao_artigo": "igual, salvo comentários"
+      },
+      {
+        "execucao": 3,
+        "resultado": "aceito",
+        "motivo": null,
+        "n_tentativas": 1,
+        "tokens_entrada": 1695,
+        "tokens_saida": 178,
+        "duracao_s": 2.05,
+        "modelo": "node estufa_01 {\n    mqtt topic \"estufa/01\"\n\n    sensor temperatura analog pin 32 every 5 s scale 0.0806 offset -50.0 unit \"°C\"\n    sensor porta digital pin 27 every 1 s pullup\n\n    actuator ventilador pin 26\n    actuator sirene pin 25\n\n    rule resfriar: ventilador on when temperatura > 30.0\n    rule alarme: sirene on when porta == 1\n\n    publish temperatura, porta every 10 s qos 1\n}",
+        "sha256": "7eb9290d727474fb",
+        "diferencas_frente_ao_artigo": [
+          "rules.alarmar: só no primeiro",
+          "rules.alarme: só no segundo",
+          "rules.resfriar: só no segundo",
+          "rules.ventilar: só no primeiro"
+        ],
+        "diferencas_sem_nomes_de_regra": [],
+        "codigo_frente_ao_artigo": "igual, salvo comentários"
+      }
+    ]
+  },
+  {
+    "pasta": "20261206-062607-claude-sonnet-5-5-req3",
+    "requisito": "examples/requisito_estufa_3.txt",
+    "modelo_llm": "claude-sonnet-5-5",
+    "prompt_caracteres": 3322,
+    "execucoes": [
+      {
+        "execucao": 1,
+        "resultado": "aceito",
+        "motivo": null,
+        "n_tentativas": 1,
+        "tokens_entrada": 1698,
+        "tokens_saida": 181,
+        "duracao_s": 2.0,
+        "modelo": "node estufa_01 {\n    mqtt topic \"estufa/01\"\n\n    sensor temperatura analog pin 32 every 5 s scale 0.0806 offset -50.0 unit \"°C\"\n    sensor porta digital pin 27 every 1 s pullup\n\n    actuator ventilador pin 26\n    actuator sirene pin 25\n\n    rule ventilar: ventilador on when temperatura > 30.0\n    rule alarmar: sirene on when porta == 1.0\n\n    publish temperatura, porta every 10 s qos 1\n}",
+        "sha256": "5cf163fce61543a0",
+        "diferencas_frente_ao_artigo": [],
+        "diferencas_sem_nomes_de_regra": [],
+        "codigo_frente_ao_artigo": "igual, salvo comentários"
+      },
+      {
+        "execucao": 2,
+        "resultado": "aceito",
+        "motivo": null,
+        "n_tentativas": 1,
+        "tokens_entrada": 1698,
+        "tokens_saida": 180,
+        "duracao_s": 2.09,
+        "modelo": "node estufa_01 {\n    mqtt topic \"estufa/01\"\n\n    sensor temperatura analog pin 32 every 5 s scale 0.0806 offset -50.0 unit \"°C\"\n    sensor porta digital pin 27 every 1 s pullup\n\n    actuator ventilador pin 26\n    actuator sirene pin 25\n\n    rule ventilar: ventilador on when temperatura > 30.0\n    rule alarme: sirene on when porta == 1.0\n\n    publish temperatura, porta every 10 s qos 1\n}",
+        "sha256": "4ea2154c3b175cc8",
+        "diferencas_frente_ao_artigo": [
+          "rules.alarmar: só no primeiro",
+          "rules.alarme: só no segundo"
+        ],
+        "diferencas_sem_nomes_de_regra": [],
+        "codigo_frente_ao_artigo": "igual, salvo comentários"
+      },
+      {
+        "execucao": 3,
+        "resultado": "aceito",
+        "motivo": null,
+        "n_tentativas": 1,
+        "tokens_entrada": 1698,
+        "tokens_saida": 180,
+        "duracao_s": 2.22,
+        "modelo": "node estufa_01 {\n    mqtt topic \"estufa/01\"\n\n    sensor temperatura analog pin 32 every 5 s scale 0.0806 offset -50.0 unit \"°C\"\n    sensor porta digital pin 27 every 1 s pullup\n\n    actuator ventilador pin 26\n    actuator sirene pin 25\n\n    rule ventilar: ventilador on when temperatura > 30.0\n    rule alarme: sirene on when porta == 1.0\n\n    publish temperatura, porta every 10 s qos 1\n}",
+        "sha256": "4ea2154c3b175cc8",
+        "diferencas_frente_ao_artigo": [
+          "rules.alarmar: só no primeiro",
+          "rules.alarme: só no segundo"
+        ],
+        "diferencas_sem_nomes_de_regra": [],
+        "codigo_frente_ao_artigo": "igual, salvo comentários"
+      }
+    ]
+  },
+  {
+    "pasta": "20261206-062607-qwen3.5-35b-a3b-req1",
+    "requisito": "examples/requisito_estufa.txt",
+    "modelo_llm": "qwen3.5:35b-a3b",
+    "prompt_caracteres": 3431,
+    "execucoes": [
+      {
+        "execucao": 1,
+        "resultado": "aceito",
+        "motivo": null,
+        "n_tentativas": 1,
+        "tokens_entrada": 1175,
+        "tokens_saida": 6514,
+        "duracao_s": 88.05,
+        "modelo": "node estufa_01 {\n    mqtt topic \"estufa/01\"\n\n    sensor temperatura analog pin 32 every 5 s scale 0.0806 offset -50 unit \"°C\"\n    sensor porta digital pin 27 every 1 s pullup\n\n    actuator ventilador pin 26\n    actuator sirene pin 25\n\n    rule ligar_ventilador: ventilador on when temperatura > 30.0\n    rule ligar_sirene: sirene on when porta == 1\n\n    publish temperatura, porta every 10 s qos 1\n}",
+        "sha256": "f083ca20206c2190",
+        "diferencas_frente_ao_artigo": [
+          "rules.alarmar: só no primeiro",
+          "rules.ligar_sirene: só no segundo",
+          "rules.ligar_ventilador: só no segundo",
+          "rules.ventilar: só no primeiro"
+        ],
+        "diferencas_sem_nomes_de_regra": [],
+        "codigo_frente_ao_artigo": "igual, salvo comentários"
+      },
+      {
+        "execucao": 2,
+        "resultado": "aceito",
+        "motivo": null,
+        "n_tentativas": 1,
+        "tokens_entrada": 1175,
+        "tokens_saida": 4736,
+        "duracao_s": 63.44,
+        "modelo": "node estufa_01 {\n    mqtt topic \"estufa/01\"\n\n    sensor temperatura analog pin 32 every 5 s scale 0.0806 offset -50 unit \"°C\"\n    sensor porta digital pin 27 every 1 s pullup\n\n    actuator ventilador pin 26\n    actuator sirene pin 25\n\n    rule vent_on: ventilador on when temperatura > 30.0\n    rule porta_aberta: sirene on when porta == 1.0\n\n    publish temperatura, porta every 10 s qos 1\n}",
+        "sha256": "e59ef88b1426c019",
+        "diferencas_frente_ao_artigo": [
+          "rules.alarmar: só no primeiro",
+          "rules.porta_aberta: só no segundo",
+          "rules.vent_on: só no segundo",
+          "rules.ventilar: só no primeiro"
+        ],
+        "diferencas_sem_nomes_de_regra": [],
+        "codigo_frente_ao_artigo": "igual, salvo comentários"
+      },
+      {
+        "execucao": 3,
+        "resultado": "aceito",
+        "motivo": null,
+        "n_tentativas": 1,
+        "tokens_entrada": 1175,
+        "tokens_saida": 6471,
+        "duracao_s": 88.72,
+        "modelo": "node estufa {\n    mqtt topic \"estufa/01\"\n\n    sensor temperatura analog pin 32 every 5 s scale 0.0806 offset -50 unit \"°C\"\n    sensor porta digital pin 27 every 1 s pullup\n\n    actuator ventilador pin 26\n    actuator sirene pin 25\n\n    rule ligar_ventilador: ventilador on when temperatura > 30.0\n    rule ligar_sirene: sirene on when porta == 1\n\n    publish temperatura, porta every 10 s qos 1\n}",
+        "sha256": "c00461bf96330f83",
+        "diferencas_frente_ao_artigo": [
+          "node: 'estufa_01' != 'estufa'",
+          "rules.alarmar: só no primeiro",
+          "rules.ligar_sirene: só no segundo",
+          "rules.ligar_ventilador: só no segundo",
+          "rules.ventilar: só no primeiro"
+        ],
+        "diferencas_sem_nomes_de_regra": [
+          "node: 'estufa_01' != 'estufa'"
+        ],
+        "codigo_frente_ao_artigo": "difere fora dos comentários"
+      }
+    ]
+  },
+  {
+    "pasta": "20261206-062607-qwen3.5-35b-a3b-req2",
+    "requisito": "examples/requisito_estufa_2.txt",
+    "modelo_llm": "qwen3.5:35b-a3b",
+    "prompt_caracteres": 3333,
+    "execucoes": [
+      {
+        "execucao": 1,
+        "resultado": "aceito",
+        "motivo": null,
+        "n_tentativas": 3,
+        "tokens_entrada": 3849,
+        "tokens_saida": 16434,
+        "duracao_s": 226.0,
+        "modelo": "node estufa_01 {\n    mqtt topic \"estufa/01\"\n\n    sensor temp analog pin 32 every 5 s scale 0.0806 offset -50 unit \"°C\"\n    sensor porta digital pin 27 every 1 s pullup\n\n    actuator vent pin 26\n    actuator sirene pin 25\n\n    rule liga_vent: vent on when temp > 30.0\n    rule toca_sirene: sirene on when porta == 1\n\n    publish temp, porta every 10 s qos 1\n}",
+        "sha256": "dff2e0b04be9fab1",
+        "diferencas_frente_ao_artigo": [
+          "actuators.vent: só no segundo",
+          "actuators.ventilador: só no primeiro",
+          "publish.sensors: ['temperatura', 'porta'] != ['temp', 'porta']",
+          "rules.alarmar: só no primeiro",
+          "rules.liga_vent: só no segundo",
+          "rules.toca_sirene: só no segundo",
+          "rules.ventilar: só no primeiro",
+          "sensors.temp: só no segundo",
+          "sensors.temperatura: só no primeiro"
+        ],
+        "diferencas_sem_nomes_de_regra": [
+          "actuators.vent: só no segundo",
+          "actuators.ventilador: só no primeiro",
+          "publish.sensors: ['temperatura', 'porta'] != ['temp', 'porta']",
+          "rules.vent on when temp > 30.0: só no segundo",
+          "rules.ventilador on when temperatura > 30.0: só no primeiro",
+          "sensors.temp: só no segundo",
+          "sensors.temperatura: só no primeiro"
+        ],
+        "codigo_frente_ao_artigo": "difere fora dos comentários"
+      },
+      {
+        "execucao": 2,
+        "resultado": "aceito",
+        "motivo": null,
+        "n_tentativas": 1,
+        "tokens_entrada": 1161,
+        "tokens_saida": 7792,
+        "duracao_s": 104.52,
+        "modelo": "node estufa_01 {\n    mqtt topic \"estufa/01\"\n\n    sensor temperatura analog pin 32 every 5 s scale 0.0806 offset -50 unit \"°C\"\n    sensor porta digital pin 27 every 1 s pullup\n\n    actuator ventilador pin 26\n    actuator sirene pin 25\n\n    rule ligar_ventilador: ventilador on when temperatura > 30.0\n    rule ligar_sirene: sirene on when porta == 1\n\n    publish temperatura, porta every 10 s qos 1\n}",
+        "sha256": "f083ca20206c2190",
+        "diferencas_frente_ao_artigo": [
+          "rules.alarmar: só no primeiro",
+          "rules.ligar_sirene: só no segundo",
+          "rules.ligar_ventilador: só no segundo",
+          "rules.ventilar: só no primeiro"
+        ],
+        "diferencas_sem_nomes_de_regra": [],
+        "codigo_frente_ao_artigo": "igual, salvo comentários"
+      },
+      {
+        "execucao": 3,
+        "resultado": "aceito",
+        "motivo": null,
+        "n_tentativas": 1,
+        "tokens_entrada": 1161,
+        "tokens_saida": 5060,
+        "duracao_s": 67.45,
+        "modelo": "node estufa_01 {\n    mqtt topic \"estufa/01\"\n\n    sensor temp analog pin 32 every 5 s scale 0.0806 offset -50 unit \"°C\"\n    sensor porta digital pin 27 every 1 s pullup\n\n    actuator ventilador pin 26\n    actuator sirene pin 25\n\n    rule ligar_ventilador: ventilador on when temp > 30.0\n    rule tocar_sirene: sirene on when porta == 1.0\n\n    publish temp, porta every 10 s qos 1\n}",
+        "sha256": "cdf41ebf4c7b9779",
+        "diferencas_frente_ao_artigo": [
+          "publish.sensors: ['temperatura', 'porta'] != ['temp', 'porta']",
+          "rules.alarmar: só no primeiro",
+          "rules.ligar_ventilador: só no segundo",
+          "rules.tocar_sirene: só no segundo",
+          "rules.ventilar: só no primeiro",
+          "sensors.temp: só no segundo",
+          "sensors.temperatura: só no primeiro"
+        ],
+        "diferencas_sem_nomes_de_regra": [
+          "publish.sensors: ['temperatura', 'porta'] != ['temp', 'porta']",
+          "rules.ventilador on when temp > 30.0: só no segundo",
+          "rules.ventilador on when temperatura > 30.0: só no primeiro",
+          "sensors.temp: só no segundo",
+          "sensors.temperatura: só no primeiro"
+        ],
+        "codigo_frente_ao_artigo": "difere fora dos comentários"
+      }
+    ]
+  },
+  {
+    "pasta": "20261206-062607-qwen3.5-35b-a3b-req3",
+    "requisito": "examples/requisito_estufa_3.txt",
+    "modelo_llm": "qwen3.5:35b-a3b",
+    "prompt_caracteres": 3322,
+    "execucoes": [
+      {
+        "execucao": 1,
+        "resultado": "aceito",
+        "motivo": null,
+        "n_tentativas": 1,
+        "tokens_entrada": 1160,
+        "tokens_saida": 5914,
+        "duracao_s": 79.94,
+        "modelo": "node estufa_01 {\n    mqtt topic \"estufa/01\"\n\n    sensor temperatura analog pin 32 every 5 s scale 0.0806 offset -50 unit \"°C\"\n    sensor porta digital pin 27 every 1 s pullup\n\n    actuator ventilador pin 26\n    actuator sirene pin 25\n\n    rule ventilar: ventilador on when temperatura > 30.0\n    rule alarme: sirene on when porta == 1\n\n    publish temperatura, porta every 10 s qos 1\n}",
+        "sha256": "106293ff04120f51",
+        "diferencas_frente_ao_artigo": [
+          "rules.alarmar: só no primeiro",
+          "rules.alarme: só no segundo"
+        ],
+        "diferencas_sem_nomes_de_regra": [],
+        "codigo_frente_ao_artigo": "igual, salvo comentários"
+      },
+      {
+        "execucao": 2,
+        "resultado": "aceito",
+        "motivo": null,
+        "n_tentativas": 2,
+        "tokens_entrada": 2527,
+        "tokens_saida": 11256,
+        "duracao_s": 151.59,
+        "modelo": "node estufa_01 {\n    mqtt topic \"estufa/01\"\n\n    sensor temperatura analog pin 32 every 5 s scale 0.0806 offset -50 unit \"°C\"\n    sensor porta digital pin 27 every 1 s pullup\n\n    actuator ventilador pin 26\n    actuator sirene pin 25\n\n    rule controla_ventilador: ventilador on when temperatura > 30.0\n    rule alerta_porta: sirene on when porta == 1\n\n    publish temperatura, porta every 10 s qos 1\n}",
+        "sha256": "ecf074bc1ac77ed6",
+        "diferencas_frente_ao_artigo": [
+          "rules.alarmar: só no primeiro",
+          "rules.alerta_porta: só no segundo",
+          "rules.controla_ventilador: só no segundo",
+          "rules.ventilar: só no primeiro"
+        ],
+        "diferencas_sem_nomes_de_regra": [],
+        "codigo_frente_ao_artigo": "igual, salvo comentários"
+      },
+      {
+        "execucao": 3,
+        "resultado": "aceito",
+        "motivo": null,
+        "n_tentativas": 1,
+        "tokens_entrada": 1160,
+        "tokens_saida": 4265,
+        "duracao_s": 56.84,
+        "modelo": "node estufa_01 {\n    mqtt topic \"estufa/01\"\n\n    sensor temperatura analog pin 32 every 5 s scale 0.0806 offset -50.0 unit \"°C\"\n    sensor porta digital pin 27 every 1 s pullup\n\n    actuator ventilador pin 26\n    actuator sirene pin 25\n\n    rule ventilar: ventilador on when temperatura > 30.0\n    rule alarma: sirene on when porta == 1\n\n    publish temperatura, porta every 10 s qos 1\n}",
+        "sha256": "101aab9906e22743",
+        "diferencas_frente_ao_artigo": [
+          "rules.alarma: só no segundo",
+          "rules.alarmar: só no primeiro"
+        ],
+        "diferencas_sem_nomes_de_regra": [],
+        "codigo_frente_ao_artigo": "igual, salvo comentários"
+      }
+    ]
+  }
+]

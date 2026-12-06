@@ -1,0 +1,79 @@
+Comparação do código gerado a partir dos modelos desta rodada
+Data: 2026-12-06T06:42:42-03:00
+LLM: qwen3.5:35b-a3b
+
+Referência: examples/estufa.node (modelo adotado no artigo)
+Cada modelo aceito foi renderizado com o nome de origem estufa.node, como faz
+`python -m iotnode gen` sobre uma cópia chamada estufa.node.
+
+Arquivos gerados da referência (SHA-256):
+  99858cb67bc608fbf99623a5cf3b560ecaf877f5e1d1defaa1608b14ee39e1b2 *CMakeLists.txt
+  98dbf65b5b3f0887aa0399ae9bc64352fe6e44b55791318d0de4467d4d5232a8 *main/CMakeLists.txt
+  7ed4943ad80c511f04da83970bbf48e9674b6b8fd5cbdacc7941018675f112f0 *main/Kconfig.projbuild
+  6ae752ff3ac531b5a237aa39d0cd811d99b6181aa9de2025f1f20dd230b12d84 *main/main.c
+
+Texto 106293ff04120f51 (execuções: 1)
+  arquivos gerados (SHA-256):
+    99858cb67bc608fbf99623a5cf3b560ecaf877f5e1d1defaa1608b14ee39e1b2 *CMakeLists.txt
+    98dbf65b5b3f0887aa0399ae9bc64352fe6e44b55791318d0de4467d4d5232a8 *main/CMakeLists.txt
+    7ed4943ad80c511f04da83970bbf48e9674b6b8fd5cbdacc7941018675f112f0 *main/Kconfig.projbuild
+    d468b2ac57f21b12d30889309127fbf26ca7523d9ddc452096c29857b90fd548 *main/main.c
+  duas gerações do mesmo texto: idênticas
+  idêntico à referência: CMakeLists.txt
+  idêntico à referência: main/CMakeLists.txt
+  idêntico à referência: main/Kconfig.projbuild
+  diff de main/main.c (- referência, + esta execução):
+    --- artigo/main/main.c
+    +++ execucao/main/main.c
+    @@ -3 +3 @@
+    - * modelo sha256:ffafb4f3cc7de1f9
+    + * modelo sha256:1d1f5bba5f305cae
+    @@ -109 +109 @@
+    -            /* regra alarmar: sirene on quando porta == 1.0 */
+    +            /* regra alarme: sirene on quando porta == 1.0 */
+  resultado frente à referência: igual, salvo comentários
+
+Texto ecf074bc1ac77ed6 (execuções: 2)
+  arquivos gerados (SHA-256):
+    99858cb67bc608fbf99623a5cf3b560ecaf877f5e1d1defaa1608b14ee39e1b2 *CMakeLists.txt
+    98dbf65b5b3f0887aa0399ae9bc64352fe6e44b55791318d0de4467d4d5232a8 *main/CMakeLists.txt
+    7ed4943ad80c511f04da83970bbf48e9674b6b8fd5cbdacc7941018675f112f0 *main/Kconfig.projbuild
+    705378b4a2b5a2e32fffb8e5cc40d788d5d9aebff2dcd377e82e0062069e3dbd *main/main.c
+  duas gerações do mesmo texto: idênticas
+  idêntico à referência: CMakeLists.txt
+  idêntico à referência: main/CMakeLists.txt
+  idêntico à referência: main/Kconfig.projbuild
+  diff de main/main.c (- referência, + esta execução):
+    --- artigo/main/main.c
+    +++ execucao/main/main.c
+    @@ -3 +3 @@
+    - * modelo sha256:ffafb4f3cc7de1f9
+    + * modelo sha256:5e4b01685691566f
+    @@ -105 +105 @@
+    -            /* regra ventilar: ventilador on quando temperatura > 30.0 */
+    +            /* regra controla_ventilador: ventilador on quando temperatura > 30.0 */
+    @@ -109 +109 @@
+    -            /* regra alarmar: sirene on quando porta == 1.0 */
+    +            /* regra alerta_porta: sirene on quando porta == 1.0 */
+  resultado frente à referência: igual, salvo comentários
+
+Texto 101aab9906e22743 (execuções: 3)
+  arquivos gerados (SHA-256):
+    99858cb67bc608fbf99623a5cf3b560ecaf877f5e1d1defaa1608b14ee39e1b2 *CMakeLists.txt
+    98dbf65b5b3f0887aa0399ae9bc64352fe6e44b55791318d0de4467d4d5232a8 *main/CMakeLists.txt
+    7ed4943ad80c511f04da83970bbf48e9674b6b8fd5cbdacc7941018675f112f0 *main/Kconfig.projbuild
+    c07a766b3d5c55a3c15f2a087585d979c6045ce741ec2d8583607f43951ba5ca *main/main.c
+  duas gerações do mesmo texto: idênticas
+  idêntico à referência: CMakeLists.txt
+  idêntico à referência: main/CMakeLists.txt
+  idêntico à referência: main/Kconfig.projbuild
+  diff de main/main.c (- referência, + esta execução):
+    --- artigo/main/main.c
+    +++ execucao/main/main.c
+    @@ -3 +3 @@
+    - * modelo sha256:ffafb4f3cc7de1f9
+    + * modelo sha256:6f5a47acdac36abe
+    @@ -109 +109 @@
+    -            /* regra alarmar: sirene on quando porta == 1.0 */
+    +            /* regra alarma: sirene on quando porta == 1.0 */
+  resultado frente à referência: igual, salvo comentários

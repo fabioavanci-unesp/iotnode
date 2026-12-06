@@ -1,0 +1,559 @@
+{
+  "data": "2026-12-06T06:31:05-03:00",
+  "pasta": "20261206-062607-qwen3.5-35b-a3b-req2",
+  "requisito": "examples/requisito_estufa_2.txt",
+  "modelo_llm": "qwen3.5:35b-a3b",
+  "forma_de_chamada": "API nativa do Ollama (POST /api/chat) pela biblioteca padrão do Python (`urllib`); uma mensagem de usuário com o prompt inteiro; sem prompt de sistema, sem ferramentas e sem histórico",
+  "parametros": {
+    "model": "qwen3.5:35b-a3b",
+    "stream": false,
+    "num_ctx": 20480,
+    "num_predict": 16000,
+    "nao_enviados": "system, think, temperature, top_p, top_k, presence_penalty, seed, format, keep_alive"
+  },
+  "servidor": {
+    "host": "http://127.0.0.1:11434",
+    "versao": "0.40.16",
+    "digest": "72aac7c28be8ff9b81c2a270eb489c88e6d822a76ec0cb7bf34d965768848567",
+    "detalhes": {
+      "parent_model": "qwen35-validation-20261004:35b-a3b-q4",
+      "format": "gguf",
+      "family": "qwen35moe",
+      "families": [
+        "qwen35moe"
+      ],
+      "parameter_size": "34.7B",
+      "quantization_level": "Q4_K_M",
+      "runner": "llamacpp"
+    },
+    "parametros_padrao": "presence_penalty 1.5 temperature 1 top_k 20 top_p 0.95",
+    "carregado": {
+      "name": "qwen3.5:35b-a3b",
+      "model": "qwen3.5:35b-a3b",
+      "size": 22266039496,
+      "digest": "72aac7c28be8ff9b81c2a270eb489c88e6d822a76ec0cb7bf34d965768848567",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen35moe",
+        "families": [
+          "qwen35moe"
+        ],
+        "parameter_size": "34.7B",
+        "quantization_level": "Q4_K_M"
+      },
+      "expires_at": "2026-12-06T06:36:05.1136861-03:00",
+      "size_vram": 14040579438,
+      "context_length": 20480,
+      "runner": "llamacpp"
+    }
+  },
+  "verificacao": {
+    "raciocinio_caracteres": 797
+  },
+  "max_tentativas": 3,
+  "prompt_caracteres": 3333,
+  "ambiente": {
+    "python": "3.12.10",
+    "sistema": "Windows-11-10.0.26200-SP0",
+    "textX": "4.4.0",
+    "Jinja2": "3.1.6",
+    "cpu": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD",
+    "ram_gb": 31.2,
+    "gpu": "NVIDIA GeForce RTX 5060 Ti, 16311 MiB"
+  },
+  "execucoes": [
+    {
+      "execucao": 1,
+      "resultado": "aceito",
+      "motivo": null,
+      "n_tentativas": 3,
+      "tokens_entrada": 3849,
+      "tokens_entrada_em_cache": 1462,
+      "tokens_saida": 16434,
+      "raciocinio_caracteres": 54830,
+      "resposta_caracteres": 1040,
+      "duracao_s": 226.0,
+      "carga_do_modelo_s": 0.01,
+      "tokens_por_segundo": 73.5,
+      "modelos_servidos": [
+        "qwen3.5:35b-a3b"
+      ],
+      "done_reasons": [
+        "stop",
+        "stop",
+        "stop"
+      ],
+      "sha256": "dff2e0b04be9fab1",
+      "assinatura": {
+        "node": "estufa_01",
+        "topic": "estufa/01",
+        "sensors": {
+          "temp": {
+            "pin": 32,
+            "period_ms": 5000,
+            "tipo": "analog",
+            "scale": 0.0806,
+            "offset": -50.0,
+            "unit": "°C"
+          },
+          "porta": {
+            "pin": 27,
+            "period_ms": 1000,
+            "tipo": "digital",
+            "pull": "pullup"
+          }
+        },
+        "actuators": {
+          "vent": {
+            "pin": 26,
+            "active": "high"
+          },
+          "sirene": {
+            "pin": 25,
+            "active": "high"
+          }
+        },
+        "rules": {
+          "liga_vent": {
+            "actuator": "vent",
+            "state": "on",
+            "sensor": "temp",
+            "op": ">",
+            "value": 30.0
+          },
+          "toca_sirene": {
+            "actuator": "sirene",
+            "state": "on",
+            "sensor": "porta",
+            "op": "==",
+            "value": 1.0
+          }
+        },
+        "publish": {
+          "sensors": [
+            "temp",
+            "porta"
+          ],
+          "period_ms": 10000,
+          "qos": 1
+        }
+      },
+      "tamanhos": {
+        "modelo_linhas": 10,
+        "modelo_caracteres": 354,
+        "projeto_arquivos": 4,
+        "projeto_linhas": 292,
+        "projeto_caracteres": 9992
+      },
+      "frente_ao_modelo_do_artigo": {
+        "mesmas_linhas": false,
+        "diferencas": [
+          "actuators.vent: só no segundo",
+          "actuators.ventilador: só no primeiro",
+          "publish.sensors: ['temperatura', 'porta'] != ['temp', 'porta']",
+          "rules.alarmar: só no primeiro",
+          "rules.liga_vent: só no segundo",
+          "rules.toca_sirene: só no segundo",
+          "rules.ventilar: só no primeiro",
+          "sensors.temp: só no segundo",
+          "sensors.temperatura: só no primeiro"
+        ],
+        "codigo_gerado": {
+          "resultado": "difere fora dos comentários",
+          "arquivos_identicos": [
+            "CMakeLists.txt",
+            "main/CMakeLists.txt",
+            "main/Kconfig.projbuild"
+          ],
+          "diffs": {
+            "main/main.c": [
+              "--- artigo/main/main.c",
+              "+++ execucao/main/main.c",
+              "@@ -3 +3 @@",
+              "- * modelo sha256:ffafb4f3cc7de1f9",
+              "+ * modelo sha256:09cc2258ea3794f1",
+              "@@ -35 +35 @@",
+              "-    SENSOR_TEMPERATURA,",
+              "+    SENSOR_TEMP,",
+              "@@ -54,2 +54,2 @@",
+              "-#define ACT_VENTILADOR_GPIO   GPIO_NUM_26",
+              "-#define ACT_VENTILADOR_ACTIVE 1",
+              "+#define ACT_VENT_GPIO   GPIO_NUM_26",
+              "+#define ACT_VENT_ACTIVE 1",
+              "@@ -65 +65 @@",
+              "-static void sensor_temperatura_task(void *arg)",
+              "+static void sensor_temp_task(void *arg)",
+              "@@ -71 +71 @@",
+              "-            sample_t sample = { .id = SENSOR_TEMPERATURA, .value = raw * 0.0806f + (-50.0f) };",
+              "+            sample_t sample = { .id = SENSOR_TEMP, .value = raw * 0.0806f + (-50.0f) };",
+              "@@ -74 +74 @@",
+              "-            ESP_LOGW(TAG, \"falha na leitura de temperatura\");",
+              "+            ESP_LOGW(TAG, \"falha na leitura de temp\");",
+              "@@ -104,3 +104,3 @@",
+              "-        case SENSOR_TEMPERATURA:",
+              "-            /* regra ventilar: ventilador on quando temperatura > 30.0 */",
+              "-            actuator_set(ACT_VENTILADOR_GPIO, ACT_VENTILADOR_ACTIVE, sample.value > 30.0f);",
+              "+        case SENSOR_TEMP:",
+              "+            /* regra liga_vent: vent on quando temp > 30.0 */",
+              "+            actuator_set(ACT_VENT_GPIO, ACT_VENT_ACTIVE, sample.value > 30.0f);",
+              "@@ -109 +109 @@",
+              "-            /* regra alarmar: sirene on quando porta == 1.0 */",
+              "+            /* regra toca_sirene: sirene on quando porta == 1.0 */",
+              "@@ -136 +136 @@",
+              "-        if (!(valid[SENSOR_TEMPERATURA] && valid[SENSOR_PORTA])) {",
+              "+        if (!(valid[SENSOR_TEMP] && valid[SENSOR_PORTA])) {",
+              "@@ -139,2 +139,2 @@",
+              "-        int len = snprintf(payload, sizeof(payload), \"{\\\"temperatura\\\":%.2f,\\\"porta\\\":%d}\",",
+              "-                           (double)value[SENSOR_TEMPERATURA],",
+              "+        int len = snprintf(payload, sizeof(payload), \"{\\\"temp\\\":%.2f,\\\"porta\\\":%d}\",",
+              "+                           (double)value[SENSOR_TEMP],",
+              "@@ -221 +221 @@",
+              "-    gpio_config_t out_ventilador = {",
+              "+    gpio_config_t out_vent = {",
+              "@@ -228,2 +228,2 @@",
+              "-    ESP_ERROR_CHECK(gpio_config(&out_ventilador));",
+              "-    actuator_set(ACT_VENTILADOR_GPIO, ACT_VENTILADOR_ACTIVE, false);",
+              "+    ESP_ERROR_CHECK(gpio_config(&out_vent));",
+              "+    actuator_set(ACT_VENT_GPIO, ACT_VENT_ACTIVE, false);",
+              "@@ -266 +266 @@",
+              "-    xTaskCreate(sensor_temperatura_task, \"s_temperatura\", 3072, NULL, 5, NULL);",
+              "+    xTaskCreate(sensor_temp_task, \"s_temp\", 3072, NULL, 5, NULL);"
+            ]
+          }
+        }
+      },
+      "arquivos_gerados_sha256": {
+        "CMakeLists.txt": "99858cb67bc608fbf99623a5cf3b560ecaf877f5e1d1defaa1608b14ee39e1b2",
+        "main/CMakeLists.txt": "98dbf65b5b3f0887aa0399ae9bc64352fe6e44b55791318d0de4467d4d5232a8",
+        "main/Kconfig.projbuild": "7ed4943ad80c511f04da83970bbf48e9674b6b8fd5cbdacc7941018675f112f0",
+        "main/main.c": "ab95696b7e8f7c833c9b1db5e1423495a53358ae91a5ae6f2df1578e30bdd9e5"
+      },
+      "duas_geracoes_identicas": true
+    },
+    {
+      "execucao": 2,
+      "resultado": "aceito",
+      "motivo": null,
+      "n_tentativas": 1,
+      "tokens_entrada": 1161,
+      "tokens_entrada_em_cache": 851,
+      "tokens_saida": 7792,
+      "raciocinio_caracteres": 25470,
+      "resposta_caracteres": 399,
+      "duracao_s": 104.52,
+      "carga_do_modelo_s": 0.0,
+      "tokens_por_segundo": 74.9,
+      "modelos_servidos": [
+        "qwen3.5:35b-a3b"
+      ],
+      "done_reasons": [
+        "stop"
+      ],
+      "sha256": "f083ca20206c2190",
+      "assinatura": {
+        "node": "estufa_01",
+        "topic": "estufa/01",
+        "sensors": {
+          "temperatura": {
+            "pin": 32,
+            "period_ms": 5000,
+            "tipo": "analog",
+            "scale": 0.0806,
+            "offset": -50.0,
+            "unit": "°C"
+          },
+          "porta": {
+            "pin": 27,
+            "period_ms": 1000,
+            "tipo": "digital",
+            "pull": "pullup"
+          }
+        },
+        "actuators": {
+          "ventilador": {
+            "pin": 26,
+            "active": "high"
+          },
+          "sirene": {
+            "pin": 25,
+            "active": "high"
+          }
+        },
+        "rules": {
+          "ligar_ventilador": {
+            "actuator": "ventilador",
+            "state": "on",
+            "sensor": "temperatura",
+            "op": ">",
+            "value": 30.0
+          },
+          "ligar_sirene": {
+            "actuator": "sirene",
+            "state": "on",
+            "sensor": "porta",
+            "op": "==",
+            "value": 1.0
+          }
+        },
+        "publish": {
+          "sensors": [
+            "temperatura",
+            "porta"
+          ],
+          "period_ms": 10000,
+          "qos": 1
+        }
+      },
+      "tamanhos": {
+        "modelo_linhas": 10,
+        "modelo_caracteres": 395,
+        "projeto_arquivos": 4,
+        "projeto_linhas": 292,
+        "projeto_caracteres": 10131
+      },
+      "frente_ao_modelo_do_artigo": {
+        "mesmas_linhas": false,
+        "diferencas": [
+          "rules.alarmar: só no primeiro",
+          "rules.ligar_sirene: só no segundo",
+          "rules.ligar_ventilador: só no segundo",
+          "rules.ventilar: só no primeiro"
+        ],
+        "codigo_gerado": {
+          "resultado": "igual, salvo comentários",
+          "arquivos_identicos": [
+            "CMakeLists.txt",
+            "main/CMakeLists.txt",
+            "main/Kconfig.projbuild"
+          ],
+          "diffs": {
+            "main/main.c": [
+              "--- artigo/main/main.c",
+              "+++ execucao/main/main.c",
+              "@@ -3 +3 @@",
+              "- * modelo sha256:ffafb4f3cc7de1f9",
+              "+ * modelo sha256:df63e070576649f8",
+              "@@ -105 +105 @@",
+              "-            /* regra ventilar: ventilador on quando temperatura > 30.0 */",
+              "+            /* regra ligar_ventilador: ventilador on quando temperatura > 30.0 */",
+              "@@ -109 +109 @@",
+              "-            /* regra alarmar: sirene on quando porta == 1.0 */",
+              "+            /* regra ligar_sirene: sirene on quando porta == 1.0 */"
+            ]
+          }
+        }
+      },
+      "arquivos_gerados_sha256": {
+        "CMakeLists.txt": "99858cb67bc608fbf99623a5cf3b560ecaf877f5e1d1defaa1608b14ee39e1b2",
+        "main/CMakeLists.txt": "98dbf65b5b3f0887aa0399ae9bc64352fe6e44b55791318d0de4467d4d5232a8",
+        "main/Kconfig.projbuild": "7ed4943ad80c511f04da83970bbf48e9674b6b8fd5cbdacc7941018675f112f0",
+        "main/main.c": "d0d4e7422752d12cca8f5385e494e450f09d752bdec9964f300217b2eabfcf61"
+      },
+      "duas_geracoes_identicas": true
+    },
+    {
+      "execucao": 3,
+      "resultado": "aceito",
+      "motivo": null,
+      "n_tentativas": 1,
+      "tokens_entrada": 1161,
+      "tokens_entrada_em_cache": 1157,
+      "tokens_saida": 5060,
+      "raciocinio_caracteres": 15807,
+      "resposta_caracteres": 380,
+      "duracao_s": 67.45,
+      "carga_do_modelo_s": 0.0,
+      "tokens_por_segundo": 75.2,
+      "modelos_servidos": [
+        "qwen3.5:35b-a3b"
+      ],
+      "done_reasons": [
+        "stop"
+      ],
+      "sha256": "cdf41ebf4c7b9779",
+      "assinatura": {
+        "node": "estufa_01",
+        "topic": "estufa/01",
+        "sensors": {
+          "temp": {
+            "pin": 32,
+            "period_ms": 5000,
+            "tipo": "analog",
+            "scale": 0.0806,
+            "offset": -50.0,
+            "unit": "°C"
+          },
+          "porta": {
+            "pin": 27,
+            "period_ms": 1000,
+            "tipo": "digital",
+            "pull": "pullup"
+          }
+        },
+        "actuators": {
+          "ventilador": {
+            "pin": 26,
+            "active": "high"
+          },
+          "sirene": {
+            "pin": 25,
+            "active": "high"
+          }
+        },
+        "rules": {
+          "ligar_ventilador": {
+            "actuator": "ventilador",
+            "state": "on",
+            "sensor": "temp",
+            "op": ">",
+            "value": 30.0
+          },
+          "tocar_sirene": {
+            "actuator": "sirene",
+            "state": "on",
+            "sensor": "porta",
+            "op": "==",
+            "value": 1.0
+          }
+        },
+        "publish": {
+          "sensors": [
+            "temp",
+            "porta"
+          ],
+          "period_ms": 10000,
+          "qos": 1
+        }
+      },
+      "tamanhos": {
+        "modelo_linhas": 10,
+        "modelo_caracteres": 376,
+        "projeto_arquivos": 4,
+        "projeto_linhas": 292,
+        "projeto_caracteres": 10054
+      },
+      "frente_ao_modelo_do_artigo": {
+        "mesmas_linhas": false,
+        "diferencas": [
+          "publish.sensors: ['temperatura', 'porta'] != ['temp', 'porta']",
+          "rules.alarmar: só no primeiro",
+          "rules.ligar_ventilador: só no segundo",
+          "rules.tocar_sirene: só no segundo",
+          "rules.ventilar: só no primeiro",
+          "sensors.temp: só no segundo",
+          "sensors.temperatura: só no primeiro"
+        ],
+        "codigo_gerado": {
+          "resultado": "difere fora dos comentários",
+          "arquivos_identicos": [
+            "CMakeLists.txt",
+            "main/CMakeLists.txt",
+            "main/Kconfig.projbuild"
+          ],
+          "diffs": {
+            "main/main.c": [
+              "--- artigo/main/main.c",
+              "+++ execucao/main/main.c",
+              "@@ -3 +3 @@",
+              "- * modelo sha256:ffafb4f3cc7de1f9",
+              "+ * modelo sha256:5ca689c109fdd773",
+              "@@ -35 +35 @@",
+              "-    SENSOR_TEMPERATURA,",
+              "+    SENSOR_TEMP,",
+              "@@ -65 +65 @@",
+              "-static void sensor_temperatura_task(void *arg)",
+              "+static void sensor_temp_task(void *arg)",
+              "@@ -71 +71 @@",
+              "-            sample_t sample = { .id = SENSOR_TEMPERATURA, .value = raw * 0.0806f + (-50.0f) };",
+              "+            sample_t sample = { .id = SENSOR_TEMP, .value = raw * 0.0806f + (-50.0f) };",
+              "@@ -74 +74 @@",
+              "-            ESP_LOGW(TAG, \"falha na leitura de temperatura\");",
+              "+            ESP_LOGW(TAG, \"falha na leitura de temp\");",
+              "@@ -104,2 +104,2 @@",
+              "-        case SENSOR_TEMPERATURA:",
+              "-            /* regra ventilar: ventilador on quando temperatura > 30.0 */",
+              "+        case SENSOR_TEMP:",
+              "+            /* regra ligar_ventilador: ventilador on quando temp > 30.0 */",
+              "@@ -109 +109 @@",
+              "-            /* regra alarmar: sirene on quando porta == 1.0 */",
+              "+            /* regra tocar_sirene: sirene on quando porta == 1.0 */",
+              "@@ -136 +136 @@",
+              "-        if (!(valid[SENSOR_TEMPERATURA] && valid[SENSOR_PORTA])) {",
+              "+        if (!(valid[SENSOR_TEMP] && valid[SENSOR_PORTA])) {",
+              "@@ -139,2 +139,2 @@",
+              "-        int len = snprintf(payload, sizeof(payload), \"{\\\"temperatura\\\":%.2f,\\\"porta\\\":%d}\",",
+              "-                           (double)value[SENSOR_TEMPERATURA],",
+              "+        int len = snprintf(payload, sizeof(payload), \"{\\\"temp\\\":%.2f,\\\"porta\\\":%d}\",",
+              "+                           (double)value[SENSOR_TEMP],",
+              "@@ -266 +266 @@",
+              "-    xTaskCreate(sensor_temperatura_task, \"s_temperatura\", 3072, NULL, 5, NULL);",
+              "+    xTaskCreate(sensor_temp_task, \"s_temp\", 3072, NULL, 5, NULL);"
+            ]
+          }
+        }
+      },
+      "arquivos_gerados_sha256": {
+        "CMakeLists.txt": "99858cb67bc608fbf99623a5cf3b560ecaf877f5e1d1defaa1608b14ee39e1b2",
+        "main/CMakeLists.txt": "98dbf65b5b3f0887aa0399ae9bc64352fe6e44b55791318d0de4467d4d5232a8",
+        "main/Kconfig.projbuild": "7ed4943ad80c511f04da83970bbf48e9674b6b8fd5cbdacc7941018675f112f0",
+        "main/main.c": "38d47394cb607d95328e178ad19a459c62b0a4cd706bc1bb5556b138b0ddbfaa"
+      },
+      "duas_geracoes_identicas": true
+    }
+  ],
+  "aceitas": 3,
+  "aceitas_na_primeira_tentativa": 2,
+  "textos_distintos": 3,
+  "assinaturas_distintas": 3,
+  "modelo_do_artigo": {
+    "arquivo": "examples/estufa.node",
+    "passa_no_portao": true,
+    "tamanhos": {
+      "modelo_linhas": 10,
+      "modelo_caracteres": 384,
+      "projeto_arquivos": 4,
+      "projeto_linhas": 292,
+      "projeto_caracteres": 10118
+    },
+    "arquivos_gerados_sha256": {
+      "CMakeLists.txt": "99858cb67bc608fbf99623a5cf3b560ecaf877f5e1d1defaa1608b14ee39e1b2",
+      "main/CMakeLists.txt": "98dbf65b5b3f0887aa0399ae9bc64352fe6e44b55791318d0de4467d4d5232a8",
+      "main/Kconfig.projbuild": "7ed4943ad80c511f04da83970bbf48e9674b6b8fd5cbdacc7941018675f112f0",
+      "main/main.c": "6ae752ff3ac531b5a237aa39d0cd811d99b6181aa9de2025f1f20dd230b12d84"
+    }
+  },
+  "referencia_da_rodada": {
+    "execucao": 1,
+    "regra": "primeira execução aceita, na ordem"
+  },
+  "comparacao_com_a_referencia_da_rodada": [
+    {
+      "execucao": 2,
+      "texto_identico": false,
+      "diferencas": [
+        "actuators.vent: só no primeiro",
+        "actuators.ventilador: só no segundo",
+        "publish.sensors: ['temp', 'porta'] != ['temperatura', 'porta']",
+        "rules.liga_vent: só no primeiro",
+        "rules.ligar_sirene: só no segundo",
+        "rules.ligar_ventilador: só no segundo",
+        "rules.toca_sirene: só no primeiro",
+        "sensors.temp: só no primeiro",
+        "sensors.temperatura: só no segundo"
+      ]
+    },
+    {
+      "execucao": 3,
+      "texto_identico": false,
+      "diferencas": [
+        "actuators.vent: só no primeiro",
+        "actuators.ventilador: só no segundo",
+        "rules.liga_vent: só no primeiro",
+        "rules.ligar_ventilador: só no segundo",
+        "rules.toca_sirene: só no primeiro",
+        "rules.tocar_sirene: só no segundo"
+      ]
+    }
+  ]
+}

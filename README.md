@@ -86,9 +86,20 @@ Com uma LLM local, pelo Ollama (no ar, com o modelo já baixado):
 python examples/cenario_ollama.py examples/requisito_estufa.txt
 ```
 
-Cada rodada faz cinco execuções, cada uma em uma conversa nova, e cria uma pasta em
-`runs/` com o prompt, as respostas, as mensagens da validação, os tokens e um
-`RESUMO.md`.
+Por padrão, cada rodada faz cinco execuções (`--runs` muda o número), cada uma em uma
+conversa nova, e cria uma pasta em `runs/` com o prompt, as respostas, as mensagens da
+validação, os tokens e um `RESUMO.md`.
+
+O mesmo cenário tem mais duas redações do requisito:
+`examples/requisito_estufa_2.txt` (coloquial) e `examples/requisito_estufa_3.txt` (em
+tópicos). Para comparar rodadas já registradas:
+
+```
+python examples/compara_redacoes.py --out <pasta> runs/<rodada 1> runs/<rodada 2> ...
+```
+
+O script não chama LLM, mas precisa do pacote `anthropic` instalado, porque usa
+funções de `cenario_llm.py`.
 
 ## Compilar o firmware gerado
 
@@ -114,8 +125,17 @@ milhares de arquivos e pode passar do limite de 260 caracteres.
   - Qwen3.5-35B-A3B (`qwen3.5:35b-a3b`), local, pelo Ollama: 5 de 5 execuções
     aceitas na primeira tentativa. Registro e comparação com o Sonnet em
     `runs/20261204-082534-qwen3.5-35b-a3b/`.
-  - Cinco execuções de um requisito mostram o comportamento neste cenário. Não são
-    taxa de acerto.
+- LLM, três redações do requisito da estufa, em 06/12/2026: três execuções de cada
+  redação com cada LLM, 18 no total. Registros em `runs/20261206-062607-*`; a
+  comparação está em `runs/20261206-062607-redacoes/COMPARACAO.md`.
+  - As 18 foram aceitas. Claude Sonnet 5.5: 9 de 9 na primeira tentativa. Qwen: 7 de
+    9 na primeira; as outras duas passaram pelo laço de reparo (três e duas
+    tentativas).
+  - Frente ao modelo adotado, só mudam nomes (nó, sensor, atuador e regras). O código
+    gerado é igual ao do modelo adotado, salvo comentários, nas 9 do Sonnet e em 6
+    das 9 do Qwen.
+- Essas execuções mostram o comportamento em um cenário. Não são taxa de acerto, e o
+  laço de reparo foi acionado só duas vezes.
 - Firmware: `out/estufa01` compila com o ESP-IDF v5.5.5 (`idf.py build`, alvo
   esp32), sem erros nem avisos. Registro em `runs/20261204-101244-idf-build/`.
   **O firmware não foi gravado nem executado em placa.**

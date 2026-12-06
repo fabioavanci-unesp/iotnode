@@ -1,0 +1,6 @@
+Nó IoT de uma estufa.
+- Temperatura: TMP36 analógico no GPIO 32, a cada 5 s; °C = leitura × 0,0806 − 50.
+- Porta: sensor digital no GPIO 27, pull-up, a cada 1 s; 1 = aberta.
+- Ventilador no GPIO 26: ligado com temperatura acima de 30 °C.
+- Sirene no GPIO 25: ligada com a porta aberta.
+- MQTT: temperatura e porta no tópico estufa/01, a cada 10 s, QoS 1.
