@@ -1,31 +1,67 @@
-# IoTNode: do requisito ao firmware ESP32 com LLM, DSL e templates
+# IoTNode: from requirement to ESP32 firmware with LLM, DSL and templates
 
-Artefatos do artigo *Do requisito ao firmware: um pipeline híbrido com LLM, DSL e
-templates para nós IoT baseados em ESP32*, escrito para a disciplina Arquitetura de
-Software: Teoria e Prática 2026 (PPGCC/Unesp).
+**English** | [Português](README.pt-BR.md)
 
-O repositório traz a DSL IoTNode, a etapa de validação, os templates, os exemplos,
-o projeto gerado para o cenário, o registro das execuções com duas LLMs e o log da
-compilação.
+Artifacts of the paper *Do requisito ao firmware: um pipeline híbrido com LLM, DSL e
+templates para nós IoT baseados em ESP32* ("From requirement to firmware: a hybrid
+pipeline with LLM, DSL and templates for ESP32-based IoT nodes"), written for the
+course Arquitetura de Software: Teoria e Prática 2026 (PPGCC/Unesp, Brazil).
+
+The repository holds the IoTNode DSL, the validation step, the templates, the
+examples, the project generated for the scenario, the records of the runs with two
+LLMs and the build log.
+
+The paper, the requirement, the prompt and the tool's messages are in Portuguese.
 
 ![Pipeline](docs/fig1-pipeline.png)
 
-## Como funciona
+## How it works
 
-1. A LLM lê o requisito em texto e escreve só um modelo na DSL textual IoTNode.
-2. A etapa de validação (parser textX e regras de hardware do ESP32) aceita ou
-   rejeita o modelo antes de existir código. Erros de sintaxe, nomes, regras e
-   limites voltam para a LLM, com até 3 tentativas. Erros de pino param o pipeline
-   e voltam para a pessoa.
-3. Templates Jinja2 geram o projeto ESP-IDF com FreeRTOS. A estrutura de tarefas
-   fica fixa nos templates.
+1. The LLM reads the requirement in plain text and writes only a model in the
+   IoTNode textual DSL.
+2. The validation step (textX parser plus ESP32 hardware rules) accepts or rejects
+   the model before any code exists. Syntax, name, rule and limit errors go back to
+   the LLM, for up to 3 attempts. Structural errors (rules D2 to D5, about pins) stop
+   the pipeline and go back to the person.
+3. Jinja2 templates generate the ESP-IDF project with FreeRTOS. The task structure is
+   fixed in the templates.
 
-A linguagem não tem tarefas, prioridades, filas nem credenciais. SSID, senha e URI
-do broker ficam no Kconfig do projeto gerado, nunca no modelo nem no prompt. O
-gerador não põe data nem hora na saída: duas gerações do mesmo modelo dão arquivos
-idênticos.
+The language has no tasks, priorities, queues or credentials. SSID, password and
+broker URI live in the Kconfig of the generated project, never in the model or in the
+prompt. The generator writes no date or time to its output: two generations of the
+same model give identical files.
 
-O modelo do cenário (uma estufa), escrito pelo Claude Sonnet 5.5:
+The metamodel of the language is in [`docs/metamodelo-iotnode.png`](docs/metamodelo-iotnode.png).
+textX generated it from the grammar and PlantUML drew it. The FreeRTOS tasks of the
+generated firmware are in [`docs/fig2-tarefas.png`](docs/fig2-tarefas.png).
+
+## Example
+
+The scenario of the paper is a greenhouse node. The five steps below go from the
+requirement to the compiled project.
+
+### 1. Requirement
+
+A text in Portuguese (`examples/requisito_estufa.txt`):
+
+> Quero um nó para uma estufa. Ele mede a temperatura com um sensor analógico TMP36
+> no GPIO 32, a cada 5 segundos (temperatura em °C = leitura × 0,0806 − 50). Um
+> sensor magnético no GPIO 27, com pull-up, indica a porta: 1 é porta aberta; leia a
+> cada segundo. Quando a temperatura passar de 30 °C, ligue o ventilador no GPIO 26.
+> Quando a porta estiver aberta, ligue a sirene no GPIO 25. Publique temperatura e
+> porta no tópico estufa/01 a cada 10 segundos, com QoS 1.
+
+In English: a node for a greenhouse. It measures temperature with an analog TMP36
+sensor on GPIO 32, every 5 seconds (temperature in °C = reading × 0.0806 − 50). A
+magnetic sensor on GPIO 27, with pull-up, tells the door state: 1 means open; read it
+every second. Above 30 °C, turn on the fan on GPIO 26. With the door open, turn on
+the siren on GPIO 25. Publish temperature and door to the topic `estufa/01` every 10
+seconds, with QoS 1.
+
+### 2. Model
+
+The LLM gets the requirement and the grammar and returns only the model. This one was
+written by Claude Sonnet 5.5 and is in `examples/estufa.node`:
 
 ```
 node estufa_01 {
@@ -44,127 +80,151 @@ node estufa_01 {
 }
 ```
 
-O metamodelo da linguagem está em [`docs/metamodelo-iotnode.png`](docs/metamodelo-iotnode.png).
-Foi gerado pelo textX a partir da gramática e desenhado pelo PlantUML. As tarefas
-FreeRTOS do firmware gerado estão em [`docs/fig2-tarefas.png`](docs/fig2-tarefas.png).
+### 3. Validation
 
-## Instalação
+The model goes through the parser and the ESP32 rules (`ACEITO` means accepted):
+
+```
+$ python -m iotnode check examples/estufa.node
+estufa.node: ACEITO
+```
+
+A model with an error is stopped before any code exists. In
+`examples/erro_adc2.node`, from another node, the analog sensor is on GPIO 25:
+
+```
+$ python -m iotnode check examples/erro_adc2.node
+erro_adc2.node: erro D4 (linha 5): GPIO 25 pertence ao ADC2, que o Wi-Fi também usa: com o rádio ativo a leitura pode falhar; use um pino do ADC1 (32, 33, 34, 35, 36 ou 39)
+erro_adc2.node: REJEITADO
+```
+
+The message says: error D4 (line 5): GPIO 25 belongs to ADC2, which Wi-Fi also uses;
+with the radio on the reading may fail; use an ADC1 pin (32, 33, 34, 35, 36 or 39).
+`REJEITADO` means rejected.
+
+### 4. Generation
+
+The accepted model gives the four files of the ESP-IDF project, 292 lines in total.
+The result is in `out/estufa01`.
+
+```
+$ python -m iotnode gen examples/estufa.node -o out/estufa01
+estufa.node: ACEITO
+  gerado out/estufa01/CMakeLists.txt
+  gerado out/estufa01/main/CMakeLists.txt
+  gerado out/estufa01/main/Kconfig.projbuild
+  gerado out/estufa01/main/main.c
+```
+
+Each line of the model has a place in the code. The rule `ventilar`, for example,
+becomes part of the control task, in `main.c`:
+
+```c
+case SENSOR_TEMPERATURA:
+    /* regra ventilar: ventilador on quando temperatura > 30.0 */
+    actuator_set(ACT_VENTILADOR_GPIO, ACT_VENTILADOR_ACTIVE, sample.value > 30.0f);
+    break;
+```
+
+### 5. Build
+
+The project builds with ESP-IDF v5.5.5 (`idf.py build`, target esp32), with no errors
+and no warnings. The image `estufa_01.bin` has 892,336 bytes.
+**The firmware was not flashed or run on a board.**
+
+### Records of the example
+
+| What | Result | Record in `runs/` |
+| --- | --- | --- |
+| Model by Claude Sonnet 5.5 (`claude-sonnet-5-5`), through the API | 5 of 5 runs accepted on the first attempt. The model above is the one from run 1 | `20261204-100929-claude-sonnet-5-5/` |
+| Model by Qwen3.5-35B-A3B (`qwen3.5:35b-a3b`), local, through Ollama | 5 of 5 runs accepted on the first attempt | `20261204-082534-qwen3.5-35b-a3b/` |
+| Build | No errors, no warnings | `20261204-101244-idf-build/` |
+
+These are a few runs of one scenario: they show the behavior in it, not a success
+rate. The records are kept as they were generated; some use the old name of the
+validation step ("portão"). The `.gitattributes` keeps text files in LF, so the
+SHA-256 values in the records match the files.
+
+## Installation
 
 ```
 python -m pip install -r requirements.txt
 ```
 
-Testado com Python 3.13 e 3.12.10, textX 4.4.0 e Jinja2 3.1.6. No Windows, defina
-`PYTHONUTF8=1` antes de rodar: o requisito tem caracteres fora do cp1252.
+Tested with Python 3.13 and 3.12.10, textX 4.4.0 and Jinja2 3.1.6. On Windows, set
+`PYTHONUTF8=1` before running: the requirement has characters outside cp1252.
 
-## Uso
+## Usage
 
-Rode a partir da raiz do repositório.
+Run from the root of the repository.
 
 ```
-python -m iotnode check examples/estufa.node                 # valida um modelo
-python -m iotnode gen examples/estufa.node -o out/estufa01   # valida e gera o projeto ESP-IDF
-python -m iotnode prompt examples/requisito_estufa.txt       # imprime o prompt da LLM
-python examples/demo_pipeline.py                             # laço com respostas roteirizadas
+python -m iotnode check examples/estufa.node                 # validates a model
+python -m iotnode gen examples/estufa.node -o out/estufa01   # validates and generates the ESP-IDF project
+python -m iotnode prompt examples/requisito_estufa.txt       # prints the LLM prompt
+python examples/demo_pipeline.py                             # repair loop with scripted answers
 ```
 
-Os arquivos `examples/erro_*.node` mostram modelos rejeitados pela validação
-(sintaxe, regras, pinos e ADC2 com Wi-Fi).
+The files `examples/erro_*.node` are models rejected by the validation (syntax,
+rules, pins and ADC2 with Wi-Fi).
 
-## Rodar o cenário com uma LLM
+## Running the scenario with an LLM
 
-Com o Claude, pela API (a chave fica em `API_CLAUDE_KEY` ou `ANTHROPIC_API_KEY`):
+With Claude, through the API (the key goes in `API_CLAUDE_KEY` or `ANTHROPIC_API_KEY`):
 
 ```
 python -m pip install anthropic
 python examples/cenario_llm.py examples/requisito_estufa.txt
 ```
 
-Com uma LLM local, pelo Ollama (no ar, com o modelo já baixado):
+With a local LLM, through Ollama (running, with the model already pulled):
 
 ```
 python examples/cenario_ollama.py examples/requisito_estufa.txt
 ```
 
-Por padrão, cada rodada faz cinco execuções (`--runs` muda o número), cada uma em uma
-conversa nova, e cria uma pasta em `runs/` com o prompt, as respostas, as mensagens da
-validação, os tokens e um `RESUMO.md`.
+This script also needs the `anthropic` package installed, because it uses functions
+from `cenario_llm.py`.
 
-O mesmo cenário tem mais duas redações do requisito:
-`examples/requisito_estufa_2.txt` (coloquial) e `examples/requisito_estufa_3.txt` (em
-tópicos). Para comparar rodadas já registradas:
+By default, each round makes five runs (`--runs` changes the number), each one in a
+new conversation, and creates a folder in `runs/` with the prompt, the answers, the
+validation messages, the tokens and a `RESUMO.md`.
 
-```
-python examples/compara_redacoes.py --out <pasta> runs/<rodada 1> runs/<rodada 2> ...
-```
+## Building the generated firmware
 
-O script não chama LLM, mas precisa do pacote `anthropic` instalado, porque usa
-funções de `cenario_llm.py`.
-
-## Compilar o firmware gerado
-
-Requer o ESP-IDF exportado no terminal. O projeto foi compilado com a v5.5.5.
+Requires ESP-IDF exported in the terminal. The project was built with v5.5.5.
 
 ```
 cd out/estufa01
 idf.py set-target esp32
-idf.py menuconfig      # SSID, senha e URI do broker (opcional para só compilar)
+idf.py menuconfig      # SSID, password and broker URI (optional if you only build)
 idf.py build
 ```
 
-No Windows, compile uma cópia do projeto em uma pasta de caminho curto: o build cria
-milhares de arquivos e pode passar do limite de 260 caracteres.
+On Windows, build a copy of the project in a folder with a short path: the build
+creates thousands of files and may go over the 260-character limit.
 
-## O que foi executado
-
-- Validação e geração: executadas com os exemplos de `examples/`.
-- LLM, cenário da estufa, em 04/12/2026:
-  - Claude Sonnet 5.5 (`claude-sonnet-5-5`), pela API: 5 de 5 execuções aceitas na
-    primeira tentativa. O modelo adotado é o da execução 1 (`examples/estufa.node`).
-    Registro em `runs/20261204-100929-claude-sonnet-5-5/`.
-  - Qwen3.5-35B-A3B (`qwen3.5:35b-a3b`), local, pelo Ollama: 5 de 5 execuções
-    aceitas na primeira tentativa. Registro e comparação com o Sonnet em
-    `runs/20261204-082534-qwen3.5-35b-a3b/`.
-- LLM, três redações do requisito da estufa, em 06/12/2026: três execuções de cada
-  redação com cada LLM, 18 no total. Registros em `runs/20261206-062607-*`; a
-  comparação está em `runs/20261206-062607-redacoes/COMPARACAO.md`.
-  - As 18 foram aceitas. Claude Sonnet 5.5: 9 de 9 na primeira tentativa. Qwen: 7 de
-    9 na primeira; as outras duas passaram pelo laço de reparo (três e duas
-    tentativas).
-  - Frente ao modelo adotado, só mudam nomes (nó, sensor, atuador e regras). O código
-    gerado é igual ao do modelo adotado, salvo comentários, nas 9 do Sonnet e em 6
-    das 9 do Qwen.
-- Essas execuções mostram o comportamento em um cenário. Não são taxa de acerto, e o
-  laço de reparo foi acionado só duas vezes.
-- Firmware: `out/estufa01` compila com o ESP-IDF v5.5.5 (`idf.py build`, alvo
-  esp32), sem erros nem avisos. Registro em `runs/20261204-101244-idf-build/`.
-  **O firmware não foi gravado nem executado em placa.**
-
-Os registros em `runs/` são evidência e ficam como foram gerados. Alguns usam o nome
-antigo da etapa de validação ("portão"). O `.gitattributes` mantém os arquivos de
-texto em LF, para os SHA-256 dos registros baterem com os arquivos.
-
-## Arquivos
+## Files
 
 ```
-iotnode/iotnode.tx           gramática textX (também define o metamodelo)
-iotnode/validate.py          parser e regras de domínio do ESP32-WROOM-32
-iotnode/generate.py          contexto e renderização dos templates
-iotnode/templates/           templates Jinja2 do projeto ESP-IDF
-iotnode/prompt.py            montagem do prompt e do prompt de reparo
-iotnode/prompt_example.txt   exemplo embutido no prompt
-iotnode/pipeline.py          laço de geração e reparo
-iotnode/__main__.py          linha de comando
-examples/                    requisitos, modelos válidos e inválidos, demo e cenários
-out/estufa01/                projeto gerado a partir de examples/estufa.node
-runs/                        registros das execuções com as LLMs e da compilação
-docs/                        figuras do pipeline, das tarefas e do metamodelo
+iotnode/iotnode.tx           textX grammar (it also defines the metamodel)
+iotnode/validate.py          parser and domain rules for the ESP32-WROOM-32
+iotnode/generate.py          context and rendering of the templates
+iotnode/templates/           Jinja2 templates of the ESP-IDF project
+iotnode/prompt.py            builds the prompt and the repair prompt
+iotnode/prompt_example.txt   example embedded in the prompt
+iotnode/pipeline.py          generation and repair loop
+iotnode/__main__.py          command line
+examples/                    requirements, valid and invalid models, demo and scenarios
+out/estufa01/                project generated from examples/estufa.node
+runs/                        records of the LLM runs and of the build
+docs/                        figures of the pipeline, the tasks and the metamodel
 ```
 
-## Autores
+## Authors
 
-Fábio Silveira, Gustavo Alves Harlocchi e Lucas Evangelista Thichaki (PPGCC/Unesp).
+Fábio Silveira, Gustavo Alves Harlocchi and Lucas Evangelista Thichaki (PPGCC/Unesp).
 
-## Licença
+## License
 
-MIT. Veja [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).

@@ -1,5 +1,0 @@
-Preciso de um dispositivo IoT para uma estufa que leia um sensor TMP36 (GPIO 32)
-a cada 5 s, com temperatura em °C = leitura × 0,0806 − 50, e um sensor de porta (GPIO 27,
-pull-up, 1 = aberta) a cada 1 s. Acima de 30 °C, liga o ventilador (GPIO 26); com a porta
-aberta, liga a sirene (GPIO 25). Publica temperatura e porta no tópico estufa/01 a cada 10 s,
-com QoS 1.
